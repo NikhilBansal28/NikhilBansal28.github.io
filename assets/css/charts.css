@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Visualisation styles: checkpoint outcomes, rubric radar, harness funnel,
+   long horizon curve. Colour comes from tokens so both themes work.
+   ========================================================================== */
+
+:root {
+  --ok:   #34d399;
+  --warn: #d9a520;
+  --bad:  #f87171;
+}
+html[data-theme="light"] {
+  --ok:   #0f9d76;
+  --warn: #b8770b;
+  --bad:  #dc2626;
+}
+
+/* ---------------- 1. Checkpoint outcomes ---------------- */
+.ck-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 0 clamp(18px, 2.6vw, 24px) 14px;
+}
+.ck-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.2px;
+  color: var(--text-mute);
+}
+.ck-key::before { content: ""; width: 9px; height: 9px; border-radius: 3px; }
+.ck-key--pass::before { background: var(--ok); }
+.ck-key--flag::before { background: var(--warn); }
+.ck-key--fail::before { background: var(--bad); }
+
+.cks { display: grid; gap: 10px; padding: 0 clamp(18px, 2.6vw, 24px) 22px; }
+.ck {
+  display: grid;
+  grid-template-columns: 158px 1fr 92px;
+  gap: 12px;
+  align-items: center;
+}
+.ck__label { font-size: 13px; color: var(--text-dim); }
+.ck__track {
+  display: flex;
+  height: 13px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.ck__seg {
+  display: block;
+  width: var(--w, 0%);
+  transform-origin: left;
+  animation: ckGrow 0.8s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+.ck__seg--pass { background: var(--ok); }
+.ck__seg--flag { background: var(--warn); }
+.ck__seg--fail { background: var(--bad); }
+@keyframes ckGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.ck__num {
+  font-family: var(--mono);
+  font-size: 12.6px;
+  color: var(--text);
+  text-align: right;
+}
+.ck__num i { font-style: normal; font-size: 10.5px; color: var(--text-mute); }
+
+/* ---------------- 2. Radar ---------------- */
+.radar-wrap { padding: 14px clamp(14px, 2.4vw, 20px) 4px; display: flex; justify-content: center; }
+.radar { width: 100%; max-width: 380px; height: auto; overflow: visible; }
+.radar__ring { fill: none; stroke: var(--border-strong); stroke-width: 1; opacity: 0.55; }
+.radar__spoke { stroke: var(--border-strong); stroke-width: 1; opacity: 0.4; }
+.radar__label {
+  font-family: var(--mono);
+  font-size: 8.4px;
+  letter-spacing: 0.03em;
+  fill: var(--text-mute);
+  text-transform: uppercase;
+}
+.radar__area { stroke-width: 1.8; }
+.radar__area--0 {
+  fill: color-mix(in srgb, var(--bad) 16%, transparent);
+  stroke: var(--bad);
+}
+.radar__area--1 {
+  fill: color-mix(in srgb, var(--accent) 20%, transparent);
+  stroke: var(--accent);
+}
+@supports not (background: color-mix(in srgb, red 50%, blue)) {
+  .radar__area--0 { fill: rgba(248, 113, 113, 0.16); }
+  .radar__area--1 { fill: rgba(94, 234, 212, 0.2); }
+}
+.radar__dot--0 { fill: var(--bad); }
+.radar__dot--1 { fill: var(--accent); }
+
+.radar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  justify-content: center;
+  padding: 6px clamp(14px, 2.4vw, 20px) 20px;
+}
+.radar-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.6px;
+  color: var(--text-dim);
+}
+.radar-key i { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--text-mute); }
+.radar-key::before { content: ""; width: 10px; height: 10px; border-radius: 3px; }
+.radar-key--0::before { background: var(--bad); }
+.radar-key--1::before { background: var(--accent); }
+
+/* ---------------- 3. Funnel ---------------- */
+.fns { display: grid; gap: 15px; padding: 18px clamp(18px, 2.6vw, 24px) 8px; }
+.fn__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.fn__label { font-size: 13.6px; color: var(--text); font-weight: 550; }
+.fn__val {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.fn__val i { font-style: normal; font-size: 10.8px; color: var(--text-mute); margin-left: 7px; }
+.fn__track {
+  height: 11px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.fn__fill {
+  display: block;
+  height: 100%;
+  width: var(--w, 0%);
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform-origin: left;
+  animation: ckGrow 0.9s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+.fn__drop {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 10.8px;
+  letter-spacing: 0.02em;
+  color: var(--bad);
+}
+.fn__summary {
+  margin: 4px clamp(18px, 2.6vw, 24px) 22px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 13.4px;
+  color: var(--text-dim);
+}
+.fn__summary b { color: var(--accent); font-family: var(--mono); }
+
+/* ---------------- 4. Long horizon curve ---------------- */
+.lh-wrap { padding: 8px 0 4px; }
+.lh { width: 100%; height: auto; display: block; }
+.lh__grid { stroke: var(--border); stroke-width: 1; }
+.lh__ytick, .lh__xtick {
+  font-family: var(--mono);
+  font-size: 8.6px;
+  fill: var(--text-mute);
+}
+.lh__threshold { stroke: var(--warn); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.85; }
+.lh__tlabel { font-family: var(--mono); font-size: 8.4px; fill: var(--warn); }
+.lh__cross { stroke: var(--bad); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.7; }
+.lh__area { fill: url(#lhGrad); opacity: 0.16; }
+.lh__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.lh__dot { fill: var(--accent); }
+
+/* the area needs a real gradient def, injected once via CSS is not possible,
+   so fall back to a flat tint that works in both themes */
+.lh__area { fill: var(--accent); }
+
+/* ---------------- Shared chart panel bits ---------------- */
+.chartpanel { margin-top: 20px; }
+
+.chart-note {
+  margin: 0 clamp(18px, 2.6vw, 24px) 20px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  font-size: 13.2px;
+  line-height: 1.55;
+  color: var(--text-mute);
+  max-width: 86ch;
+}
+.chart-note--tight {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  font-size: 12.6px;
+}
+.funnelpanel { margin-bottom: 20px; }
+
+/* The long horizon chart is the last cell of the MILO case grid and spans both
+   columns, otherwise an odd number of cells leaves a visible empty box. */
+.case__viz { grid-column: 1 / -1; }
+.case__viz .lh-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  padding: 12px 10px 6px;
+  max-width: 640px;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 760px) {
+  .ck { grid-template-columns: 1fr; gap: 5px; }
+  .ck__num { text-align: left; }
+  .radar__label { font-size: 9.4px; }
+}

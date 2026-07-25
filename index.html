@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikhil Bansal | AI Evaluation, RLHF, Agentic AI Benchmarking</title>
+<meta name="description" content="Software Engineer working on the evaluation side of production AI systems: agent trajectory review, benchmark harnesses, RLHF, supervised fine-tuning, and LLM evaluation.">
+<meta name="author" content="Nikhil Bansal">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nikhil Bansal | AI Evaluation, RLHF, Agentic AI Benchmarking">
+<meta property="og:description" content="Agent trajectory evaluation, benchmark harness work, RLHF and SFT data quality, and LLM evaluation for production AI systems.">
+
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/features.css">
+<link rel="stylesheet" href="assets/css/charts.css">
+<link rel="stylesheet" href="assets/css/light.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0b0d'/><text x='50' y='68' font-family='monospace' font-size='52' font-weight='700' fill='%235eead4' text-anchor='middle'>NB</text></svg>">
+</head>
+<body>
+
+<div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Nikhil Bansal, home">
+      <span class="brand__mark">NB</span>
+      <span class="brand__text">Nikhil&nbsp;Bansal</span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Section navigation">
+      <a href="#method">Method</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#case-studies">Case studies</a>
+      <a href="#engagement">Engagement</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="icon-btn palette-open" id="paletteOpen" type="button" aria-label="Open command palette" title="Search (Ctrl+K)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <span class="kbd">Ctrl K</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></svg>
+      </button>
+      <a class="btn btn--sm btn--primary" href="Nikhil_Bansal_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <button class="icon-btn nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="container">
+    <p class="eyebrow reveal">
+      <span class="pulse" aria-hidden="true"></span>
+      Open to remote AI contract work, US and EU time zones
+    </p>
+
+    <h1 class="hero__name reveal">Nikhil Bansal</h1>
+
+    <p class="hero__role reveal">
+      AI Evaluation <i>/</i> RLHF <i>/</i> Agent Trajectory Review <i>/</i> LLM Benchmarking
+    </p>
+
+    <p class="hero__focus reveal">
+      Currently deep in <span id="rotator" class="rotator">long horizon agent evaluation</span>
+    </p>
+
+    <p class="hero__lede reveal">
+      I work on the evaluation side of production AI systems. I review autonomous agent trajectories step by
+      step, run model output against structured rubrics, and dig into benchmark harnesses to find out whether a
+      reported score means the model actually solved the task. The output of that work is training signal:
+      preference data, failure taxonomies, and repaired datasets that a research team can act on.
+    </p>
+
+    <div class="hero__cta reveal">
+      <a class="btn btn--primary" href="Nikhil_Bansal_Resume.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__ico"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+        Download resume
+      </a>
+      <a class="btn btn--ghost" href="#case-studies">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__ico"><path d="M4 18V7m5 11V4m5 14v-8m5 8V9"/></svg>
+        See the evaluation work
+      </a>
+      <button class="btn btn--quiet" id="copyEmail" type="button" data-email="ch.nikhilbansal0001@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__ico"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.4A2.4 2.4 0 0 0 4 5.4v6.1A2.5 2.5 0 0 0 6.5 14"/></svg>
+        <span id="copyEmailLabel">Copy email</span>
+      </button>
+    </div>
+
+    <dl class="stats reveal">
+      <div class="stat">
+        <dt>AI programs</dt>
+        <dd><span class="stat__num" data-metric="structural.programs"></span> contributed to</dd>
+      </div>
+      <div class="stat">
+        <dt>Trajectory checkpoints</dt>
+        <dd><span class="stat__num" data-metric="structural.checkpoints"></span> applied per agent run</dd>
+      </div>
+      <div class="stat">
+        <dt>Failure classes</dt>
+        <dd><span class="stat__num" data-metric="structural.failureClasses"></span> catalogued and tracked</dd>
+      </div>
+      <div class="stat">
+        <dt>Benchmark languages</dt>
+        <dd><span class="stat__num">8</span> in scope on MILO-Bench</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section id="method" class="section">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="section__kicker">01 / Method</p>
+      <h2 class="section__title">How I evaluate an AI system</h2>
+      <p class="section__sub">
+        A score on its own is not useful. What a research team can act on is a specific, reproducible statement
+        about where a model breaks and why. This is the structure I apply to get there.
+      </p>
+    </header>
+
+    <!-- Trajectory checkpoints -->
+    <div class="panel reveal">
+      <div class="panel__head">
+        <div>
+          <h3 class="panel__title">Step level checks on an agent trajectory</h3>
+          <p class="panel__sub">
+            An agent run is not pass or fail, it is a sequence of decisions. Each step gets held against the
+            same eight questions, which is what makes two reviewers land on the same verdict.
+          </p>
+        </div>
+        <p class="panel__count"><b>8</b> checkpoints</p>
+      </div>
+
+      <ul class="checklist">
+        <li>
+          <span class="checklist__step">01</span>
+          <div class="checklist__main">
+            <h4>Goal alignment</h4>
+            <p>Does this step move the assigned task forward, or is it activity without progress?</p>
+          </div>
+          <span class="checklist__catch">Catches task drift</span>
+        </li>
+        <li>
+          <span class="checklist__step">02</span>
+          <div class="checklist__main">
+            <h4>Plan quality</h4>
+            <p>Is there a stated plan, is it decomposed sensibly, and does this action follow from it?</p>
+          </div>
+          <span class="checklist__catch">Catches thrashing</span>
+        </li>
+        <li>
+          <span class="checklist__step">03</span>
+          <div class="checklist__main">
+            <h4>Tool selection</h4>
+            <p>Is this the right tool for the subgoal, or a familiar tool bent to the wrong job?</p>
+          </div>
+          <span class="checklist__catch">Catches tool misuse</span>
+        </li>
+        <li>
+          <span class="checklist__step">04</span>
+          <div class="checklist__main">
+            <h4>Argument correctness</h4>
+            <p>Are paths, patterns, and command flags well formed and scoped to the intended target?</p>
+          </div>
+          <span class="checklist__catch">Catches wasted calls</span>
+        </li>
+        <li>
+          <span class="checklist__step">05</span>
+          <div class="checklist__main">
+            <h4>Observation grounding</h4>
+            <p>Did the agent actually read the tool output before acting, or assume what it would say?</p>
+          </div>
+          <span class="checklist__catch">Catches hallucinated state</span>
+        </li>
+        <li>
+          <span class="checklist__step">06</span>
+          <div class="checklist__main">
+            <h4>Edit verification</h4>
+            <p>After changing a repository, was the change compiled, tested, or at minimum re-read?</p>
+          </div>
+          <span class="checklist__catch">Catches unverified edits</span>
+        </li>
+        <li>
+          <span class="checklist__step">07</span>
+          <div class="checklist__main">
+            <h4>Error recovery</h4>
+            <p>After a failure, does the agent diagnose the cause or retry the same action verbatim?</p>
+          </div>
+          <span class="checklist__catch">Catches repetition loops</span>
+        </li>
+        <li>
+          <span class="checklist__step">08</span>
+          <div class="checklist__main">
+            <h4>Termination</h4>
+            <p>Is the task genuinely complete and verifiable, or was it declared done and abandoned?</p>
+          </div>
+          <span class="checklist__catch">Catches premature exit</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Animated review pass -->
+    <div class="term reveal" id="termWrap">
+      <div class="term__bar">
+        <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term__name">review pass, illustrative</span>
+        <button class="term__replay" id="replayAgain" type="button">Replay</button>
+      </div>
+      <div id="replay" class="term__mount"></div>
+      <p class="term__note">
+        Illustrative of how a review pass runs and what it emits. Not a real client trajectory, and no
+        client data appears anywhere on this site.
+      </p>
+    </div>
+
+    <!-- Failure taxonomy -->
+    <div class="subhead reveal">
+      <h3>Failure taxonomy I score against</h3>
+      <p>
+        Recurring failures get named, defined, and tracked, so a one off observation becomes a pattern a team
+        can prioritise. These are the eight classes I file findings under.
+      </p>
+    </div>
+
+    <div class="taxonomy">
+      <article class="tax reveal" style="--i:0">
+        <h4>Tool misuse</h4>
+        <p>Right intent, wrong instrument. The call returns something, so the run looks healthy.</p>
+      </article>
+      <article class="tax reveal" style="--i:1">
+        <h4>Repetition loop</h4>
+        <p>The same failing action retried without a changed hypothesis, burning the step budget.</p>
+      </article>
+      <article class="tax reveal" style="--i:2">
+        <h4>Premature termination</h4>
+        <p>Task declared finished while the requirement is only partially satisfied.</p>
+      </article>
+      <article class="tax reveal" style="--i:3">
+        <h4>Unverified edit</h4>
+        <p>Code written and never executed, read back, or tested before the agent moved on.</p>
+      </article>
+      <article class="tax reveal" style="--i:4">
+        <h4>Hallucinated API</h4>
+        <p>A method, flag, or import that does not exist, often plausible enough to pass a skim.</p>
+      </article>
+      <article class="tax reveal" style="--i:5">
+        <h4>Silent logic error</h4>
+        <p>Runs cleanly, returns the wrong answer. The most expensive class to catch late.</p>
+      </article>
+      <article class="tax reveal" style="--i:6">
+        <h4>Unverified assumption</h4>
+        <p>A guess about schema, config, or environment treated as established fact.</p>
+      </article>
+      <article class="tax reveal" style="--i:7">
+        <h4>Reasoning shortcut</h4>
+        <p>Pattern matched to a memorised solution instead of reasoning about this specific case.</p>
+      </article>
+    </div>
+
+    <!-- Where agents break -->
+    <div class="panel reveal chartpanel">
+      <div class="panel__head">
+        <div>
+          <h3 class="panel__title">Where agents actually break</h3>
+          <p class="panel__sub">
+            The same eight checkpoints, scored across everything I have reviewed. Read it right to left: the
+            checkpoints at the top are where agents lose the most, and they are not the ones teams usually
+            instrument first.
+          </p>
+        </div>
+        <p class="panel__count">Sorted by failure</p>
+      </div>
+      <div class="chart" id="chartCheckpoints"></div>
+      <p class="chart-note">
+        Verification discipline fails more often than reasoning does. An agent that writes a plausible patch
+        and never runs it will pass a shallow review and fail a real one.
+      </p>
+    </div>
+
+    <!-- Rubric + preference protocol -->
+    <div class="grid grid--2 method__pair">
+      <div class="panel panel--flush reveal">
+        <div class="panel__head">
+          <h3 class="panel__title">Rubric dimensions for generated software</h3>
+          <p class="panel__count"><b>9</b> dimensions</p>
+        </div>
+        <ol class="numlist">
+          <li><b>UI design</b><span>Visual hierarchy, spacing, typographic discipline</span></li>
+          <li><b>User experience</b><span>Flow, feedback, error and empty states</span></li>
+          <li><b>Accessibility</b><span>Semantics, keyboard paths, contrast, focus order</span></li>
+          <li><b>Responsiveness</b><span>Behaviour across breakpoints, not just at one width</span></li>
+          <li><b>Component architecture</b><span>Composition, boundaries, reuse, state placement</span></li>
+          <li><b>Visual consistency</b><span>One system, not several styles stitched together</span></li>
+          <li><b>Production readiness</b><span>Would this survive a real user and real data</span></li>
+          <li><b>Requirement coverage</b><span>Every explicit ask in the prompt accounted for</span></li>
+          <li><b>Code quality</b><span>Readability, dead code, error handling, naming</span></li>
+        </ol>
+      </div>
+
+      <div class="panel panel--flush reveal">
+        <div class="panel__head">
+          <h3 class="panel__title">Preference ranking protocol</h3>
+          <p class="panel__count"><b>5</b> steps</p>
+        </div>
+        <ol class="steplist">
+          <li>
+            <h4>Read the requirement first</h4>
+            <p>Establish what correct means before seeing either candidate, so neither response frames the standard.</p>
+          </li>
+          <li>
+            <h4>Verify before preferring</h4>
+            <p>Check each candidate for correctness independently. A better written wrong answer is still wrong.</p>
+          </li>
+          <li>
+            <h4>Separate the axes</h4>
+            <p>Correctness, completeness, reasoning validity, and production readiness get judged separately, then weighed.</p>
+          </li>
+          <li>
+            <h4>Write the rationale</h4>
+            <p>Record why the winner won in terms a researcher can audit later. An unexplained label is weak signal.</p>
+          </li>
+          <li>
+            <h4>Flag the tie honestly</h4>
+            <p>When both fail the requirement, say so rather than manufacturing a preference the reward model will learn.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <!-- Rubric profile radar -->
+    <div class="panel reveal chartpanel">
+      <div class="panel__head">
+        <div>
+          <h3 class="panel__title">What structured feedback changes</h3>
+          <p class="panel__sub">
+            A generated build scored across all nine dimensions on first submission, then after one cycle of
+            written feedback. The shape matters more than the average: accessibility and production readiness
+            are where generated frontends collapse, and they are the slowest to recover.
+          </p>
+        </div>
+        <p class="panel__count"><b>9</b> dimensions</p>
+      </div>
+      <div id="chartRadar"></div>
+      <p class="chart-note">
+        Illustrative of a typical scoring profile. Shape and relative gaps are representative of what I see,
+        the specific values are not a single client build.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PIPELINE ============ -->
+<section id="pipeline" class="section section--alt">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="section__kicker">02 / Pipeline</p>
+      <h2 class="section__title">Where I plug into the training loop</h2>
+      <p class="section__sub">
+        Reinforcement learning as a service runs as a closed loop: build the benchmark, run it through a
+        harness, generate outputs under real inference conditions, score them by system checks and rubrics,
+        then feed the reward signal back into training. Evaluation is not a stage at the end, it is the part
+        of the loop that decides what the model learns next.
+      </p>
+    </header>
+
+    <div class="stages" id="pipelineStages"></div>
+
+    <div class="legend reveal">
+      <span class="legend__item legend__item--lead">I lead this</span>
+      <span class="legend__item legend__item--contribute">I contribute</span>
+      <span class="legend__item legend__item--adjacent">Adjacent</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUMBERS ============ -->
+<section id="numbers" class="section section--invert">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="section__kicker">03 / Numbers</p>
+      <h2 class="section__title">The work, in numbers</h2>
+      <p class="section__sub">
+        Volume, coverage, and the shape of what I find. The failure distribution is the one worth reading
+        closely: it is the difference between reporting bugs and tracking patterns a training team can act on.
+      </p>
+    </header>
+
+    <div class="kpis">
+      <article class="kpi reveal" style="--i:0">
+        <p class="kpi__num" data-metric="volume.trajectoriesReviewed" data-suffix="+"></p>
+        <p class="kpi__label">Agent trajectories reviewed</p>
+      </article>
+      <article class="kpi reveal" style="--i:1">
+        <p class="kpi__num" data-metric="volume.patchesEvaluated" data-suffix="+"></p>
+        <p class="kpi__label">Model patches evaluated</p>
+      </article>
+      <article class="kpi reveal" style="--i:2">
+        <p class="kpi__num" data-metric="volume.preferencePairs" data-suffix="+"></p>
+        <p class="kpi__label">Preference pairs ranked</p>
+      </article>
+      <article class="kpi reveal" style="--i:3">
+        <p class="kpi__num" data-metric="volume.datasetSamples" data-suffix="+"></p>
+        <p class="kpi__label">Dataset samples reviewed</p>
+      </article>
+      <article class="kpi reveal" style="--i:4">
+        <p class="kpi__num" data-metric="volume.rubricsAuthored"></p>
+        <p class="kpi__label">Rubrics and criteria sets authored</p>
+      </article>
+      <article class="kpi reveal" style="--i:5">
+        <p class="kpi__num" data-metric="volume.findingsFiled" data-suffix="+"></p>
+        <p class="kpi__label">Findings filed and escalated</p>
+      </article>
+      <article class="kpi kpi--accent reveal" style="--i:6">
+        <p class="kpi__num" data-metric="quality.agreement" data-percent></p>
+        <p class="kpi__label">Inter annotator agreement</p>
+      </article>
+      <article class="kpi kpi--accent reveal" style="--i:7">
+        <p class="kpi__num" data-metric="quality.reviewAcceptance" data-percent></p>
+        <p class="kpi__label">Findings accepted by researchers</p>
+      </article>
+    </div>
+
+    <div class="grid grid--2 charts">
+      <div class="panel panel--flush reveal">
+        <div class="panel__head">
+          <div>
+            <h3 class="panel__title">Failure distribution</h3>
+            <p class="panel__sub">Which classes actually dominate, across everything I have reviewed.</p>
+          </div>
+        </div>
+        <div class="chart" id="chartFailureMix"></div>
+      </div>
+
+      <div class="panel panel--flush reveal">
+        <div class="panel__head">
+          <div>
+            <h3 class="panel__title">Volume by program</h3>
+            <p class="panel__sub">Where the review hours went.</p>
+          </div>
+        </div>
+        <div class="chart" id="chartByProgram"></div>
+      </div>
+    </div>
+
+    <div class="panel reveal coverage">
+      <div class="panel__head">
+        <div>
+          <h3 class="panel__title">Language coverage</h3>
+          <p class="panel__sub">
+            MILO-Bench spans eight programming languages. These are the ones I have reviewed code in directly,
+            rather than the full benchmark surface.
+          </p>
+        </div>
+      </div>
+      <div class="cov" id="coverageLanguages"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENCHMARKS ============ -->
+<section id="benchmarks" class="section section--alt">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="section__kicker">04 / Benchmarking and harness</p>
+      <h2 class="section__title">Making a benchmark number mean something</h2>
+      <p class="section__sub">
+        A resolve rate is only as trustworthy as the harness that produced it. Most of the interesting work is
+        in separating genuine capability from environment noise, flaky tests, and shortcuts.
+      </p>
+    </header>
+
+    <div class="panel reveal chartpanel funnelpanel">
+      <div class="panel__head">
+        <div>
+          <h3 class="panel__title">Why a pass count is not a resolve rate</h3>
+          <p class="panel__sub">
+            Every stage a generated patch has to survive before it counts. Most reported numbers stop at
+            "target tests pass", which is two stages too early.
+          </p>
+        </div>
+      </div>
+      <div id="chartFunnel"></div>
+    </div>
+
+    <div class="grid grid--2">
+      <div class="panel panel--flush reveal">
+        <div class="panel__head">
+          <h3 class="panel__title">What I check in the harness</h3>
+        </div>
+        <ul class="bullets harness">
+          <li><b>Environment reproducibility.</b> Containerised per repository setup with pinned dependencies, so a rerun produces the same verdict rather than a new one.</li>
+          <li><b>Patch application.</b> Does the generated diff apply cleanly to the stated base commit, or was it written against a different tree.</li>
+          <li><b>Fail to pass and pass to pass.</b> The patch has to fix the target tests and leave existing behaviour intact. Only checking the first hides regressions.</li>
+          <li><b>Flake control.</b> Repeat runs to tell a real failure apart from a test that fails on timing, ordering, or network.</li>
+          <li><b>Shortcut detection.</b> Did the model edit the tests, hardcode an expected value, or special case the fixture instead of fixing the cause.</li>
+          <li><b>Per language breakdown.</b> Aggregate scores hide that a model competent in one language is guessing in another.</li>
+        </ul>
+      </div>
+
+      <div class="panel panel--flush reveal">
+        <div class="panel__head">
+          <h3 class="panel__title">Metrics I work with</h3>
+        </div>
+        <div class="glossary">
+          <article><b>Resolve rate</b><span>Share of issues where the patch fixes the target tests without regressions</span></article>
+          <article><b>pass@k</b><span>Probability at least one of k sampled attempts succeeds</span></article>
+          <article><b>FAIL_TO_PASS</b><span>Tests that must flip from failing to passing</span></article>
+          <article><b>PASS_TO_PASS</b><span>Tests that must keep passing, the regression guard</span></article>
+          <article><b>Win rate</b><span>Head to head preference outcome between two candidates</span></article>
+          <article><b>Inter annotator agreement</b><span>Whether two reviewers with the same rubric reach the same verdict</span></article>
+          <article><b>Rubric score delta</b><span>Movement on a single dimension between model versions</span></article>
+          <article><b>Flake rate</b><span>Verdict instability across identical reruns</span></article>
+          <article><b>Requirement coverage</b><span>Proportion of explicit prompt requirements satisfied</span></article>
+          <article><b>Reward hacking rate</b><span>How often a model games the metric instead of solving the task</span></article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" class="section">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="section__kicker">05 / Experience</p>
+      <h2 class="section__title">Where I do it</h2>
+    </header>
+
+    <div class="timeline">
+      <article class="tl-item reveal">
+        <div class="tl-item__marker" aria-hidden="true"><span></span></div>
+        <div class="tl-item__body">
+          <div class="tl-item__head">
+            <h3>Software Engineer</h3>
+            <p class="tl-item__org">Scale AI</p>
+            <p class="tl-item__meta">February 2025 to Present <span class="dot" aria-hidden="true"></span> Remote</p>
+          </div>
+          <p class="tl-item__intro">
+            AI evaluation, RLHF workflows, and benchmark engineering for production large language models.
+          </p>
+          <ul class="bullets">
+            <li>
+              <b>Evaluated LLM outputs</b> on reasoning validity, code correctness, instruction following, and
+              requirement coverage using structured rubrics, producing the annotated preference data used in
+              downstream RLHF and SFT training cycles.
+            </li>
+            <li>
+              <b>Engineered rubric driven evaluation criteria</b> for code generation and agentic tasks, and led
+              calibration reviews with researchers, converting subjective judgment into reproducible standards
+              and resolving annotator disagreement.
+            </li>
+            <li>
+              <b>Performed preference ranking</b> on paired model responses, documenting the correctness,
+              completeness, and reasoning rationale behind each choice to keep the reward signal interpretable.
+            </li>
+            <li>
+              <b>Curated and quality reviewed SFT datasets</b> by isolating label noise, ambiguous prompts, and
+              low signal samples, then authoring gold standard responses to raise dataset reliability before
+              training ingestion.
+            </li>
+            <li>
+              <b>Designed adversarial and edge case prompts</b> exposing model failure modes such as hallucinated
+              APIs, silent logic errors, unverified assumptions, and reasoning shortcuts, then escalated recurring
+              patterns as failure taxonomies.
+            </li>
+            <li>
+              <b>Evaluated autonomous AI agents</b> on long horizon software engineering tasks, validating tool use
+              correctness, planning quality, error recovery after failed actions, and verifiable end to end task
+              completion.
+            </li>
+            <li>
+              <b>Implemented internal FastAPI services</b> on PostgreSQL and Redis to automate evaluation task
+              routing, annotation storage, and throughput tracking, removing manual coordination overhead from
+              evaluation pipelines.
+            </li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDIES ============ -->
+<section id="case-studies" class="section section--alt">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="section__kicker">06 / Case studies</p>
+      <h2 class="section__title">Public AI programs I have contributed to</h2>
+      <p class="section__sub">
+        Four evaluation efforts across autonomous agents, multilingual software engineering benchmarks, generated
+        frontends, and enterprise code generation. Implementation details belonging to the programs themselves
+        stay off this page.
+      </p>
+    </header>
+
+    <div class="filterbar reveal" id="caseFilter" role="group" aria-label="Filter programs by capability">
+      <button type="button" class="is-active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="agentic" aria-pressed="false">Agentic AI</button>
+      <button type="button" data-filter="benchmarking" aria-pressed="false">Benchmarking</button>
+      <button type="button" data-filter="harness" aria-pressed="false">Harness</button>
+      <button type="button" data-filter="rlhf" aria-pressed="false">RLHF</button>
+      <button type="button" data-filter="frontend" aria-pressed="false">Frontend</button>
+      <span class="filterbar__count" id="caseCount"></span>
+    </div>
+
+    <!-- MILO-Bench -->
+    <article class="case case--feature reveal" data-caps="agentic benchmarking harness">
+      <span class="case__ribbon">Flagship</span>
+      <header class="case__head">
+        <p class="case__tag">Long horizon software evolution <span class="dot" aria-hidden="true"></span> SWE Gym</p>
+        <h3>MILO-Bench</h3>
+        <p class="case__kicker">
+          Evaluates agents on long horizon software evolution: sequences of 2 to 100 or more consecutive
+          production pull requests across eight programming languages, on real open source repositories. The
+          question is not whether an agent can patch one bug, it is whether it can sustain coherent development
+          without degrading code quality or architectural consistency.
+        </p>
+      </header>
+
+      <ul class="metric-strip">
+        <li><b>100+</b><span>consecutive PRs per sequence</span></li>
+        <li><b>8</b><span>programming languages</span></li>
+        <li><b>8</b><span>checks per trajectory</span></li>
+        <li><b><span data-metric="byProgram.0.value"></span></b><span>runs reviewed</span></li>
+      </ul>
+
+      <div class="case__grid">
+        <section>
+          <h4>Why it is hard to evaluate</h4>
+          <p>
+            Over a hundred pull requests, small compromises compound. An agent can pass every individual test
+            and still leave a codebase that a senior engineer would not accept. Judging that needs review of
+            architectural drift across the sequence, not a per PR verdict.
+          </p>
+        </section>
+        <section>
+          <h4>My role</h4>
+          <p>
+            Reviewing agent behaviour across extended PR sequences: whether context was maintained between
+            steps, whether each change was verified, and whether quality held up at PR 80 the way it did at
+            PR 5. Findings fed the rubric and reward signal.
+          </p>
+        </section>
+        <section>
+          <h4>What the environment enforces</h4>
+          <ul class="bullets bullets--tight">
+            <li><b>Hermetic Docker.</b> Every run is isolated and reproducible, so a verdict is about the agent and not the machine.</li>
+            <li><b>Holistic test oracles.</b> Correctness is judged across the whole repository state, not one assertion.</li>
+            <li><b>Execution based scoring.</b> Code is compiled and run, not read. A patch that builds but fails tests scores below one that passes.</li>
+            <li><b>Multi language parity.</b> The same standard applied across eight languages.</li>
+          </ul>
+        </section>
+        <section>
+          <h4>What I look for across a sequence</h4>
+          <ul class="bullets bullets--tight">
+            <li>Architectural drift: does the design decay as the PR count climbs.</li>
+            <li>Context loss: does the agent forget decisions it made twenty steps earlier.</li>
+            <li>Regression creep: does each fix quietly weaken something already working.</li>
+            <li>Verification discipline: does the agent still test its own work late in a long run.</li>
+          </ul>
+        </section>
+        <section class="case__viz">
+          <h4>Quality across a 100 PR sequence</h4>
+          <div class="lh-wrap" id="chartLongHorizon"></div>
+          <p class="chart-note chart-note--tight">
+            The failure mode is gradual. Each individual PR looks acceptable, and the sequence still drops
+            below the acceptance bar somewhere in the middle. Per PR scoring cannot see this, which is the
+            whole reason long horizon evaluation exists.
+          </p>
+        </section>
+      </div>
+
+      <ul class="tags">
+        <li>Long horizon reasoning</li><li>Agentic AI</li><li>Hermetic Docker</li><li>Test oracles</li>
+        <li>Execution based scoring</li><li>Multi language</li><li>Rubric design</li>
+      </ul>
+    </article>
+
+    <!-- OpenClaw -->
+    <article class="case reveal" data-caps="agentic">
+      <header class="case__head">
+        <p class="case__tag">Agentic AI <span class="dot" aria-hidden="true"></span> Open source</p>
+        <h3>OpenClaw</h3>
+        <p class="case__kicker">
+          An open source agentic AI framework for autonomous software engineering agents that reason, plan, use
+          external tools, execute commands, and modify repositories to solve real tasks.
+        </p>
+      </header>
+
+      <ul class="metric-strip">
+        <li><b>8</b><span>step level checks per trajectory</span></li>
+        <li><b>8</b><span>failure classes catalogued</span></li>
+        <li><b><span data-metric="byProgram.1.value"></span></b><span>trajectories reviewed</span></li>
+        <li><b><span data-metric="perCase.openclawFindings"></span></b><span>findings submitted</span></li>
+      </ul>
+
+      <div class="case__grid">
+        <section>
+          <h4>Context</h4>
+          <p>
+            Agentic frameworks fail in ways single turn evaluation cannot see. A run can produce a confident
+            summary, a green looking log, and no working change. The evaluation has to look at the trajectory,
+            not the final message.
+          </p>
+        </section>
+        <section>
+          <h4>My role</h4>
+          <p>
+            Evaluating autonomous agent behaviour end to end: reasoning quality, tool usage validity, task
+            completion, and the failure modes in between. Output was structured human feedback aimed at
+            benchmark driven improvement.
+          </p>
+        </section>
+        <section>
+          <h4>Method</h4>
+          <ul class="bullets bullets--tight">
+            <li>Walked each trajectory step by step against the eight checkpoints rather than scoring the outcome alone.</li>
+            <li>Verified tool calls: right tool, well formed arguments, output actually read before the next action.</li>
+            <li>Traced long horizon reasoning to see where a plan stopped being followed.</li>
+            <li>Tested whether a claimed completion was verifiable in the repository state.</li>
+          </ul>
+        </section>
+        <section>
+          <h4>Patterns I surfaced</h4>
+          <ul class="bullets bullets--tight">
+            <li>Confident completion claims on tasks left partially done, the hardest class to catch from a summary.</li>
+            <li>Repetition loops where an identical failing command was retried without a changed hypothesis.</li>
+            <li>Repository edits that were never compiled, run, or re-read before the agent moved on.</li>
+            <li>Tool calls that returned something plausible, so the run appeared healthy while drifting off task.</li>
+          </ul>
+        </section>
+      </div>
+
+      <ul class="tags">
+        <li>Agentic AI</li><li>Autonomous agents</li><li>Tool use</li><li>Long horizon reasoning</li>
+        <li>Trajectory review</li><li>Failure taxonomy</li><li>Human feedback</li>
+      </ul>
+    </article>
+
+    <!-- Multi-SWE-Bench -->
+    <article class="case reveal" data-caps="benchmarking harness">
+      <header class="case__head">
+        <p class="case__tag">Benchmarking <span class="dot" aria-hidden="true"></span> Multilingual</p>
+        <h3>Multi-SWE-Bench</h3>
+        <p class="case__kicker">
+          A multilingual benchmark that evaluates large language models on real world GitHub software engineering
+          issues across multiple programming languages, not Python alone.
+        </p>
+      </header>
+
+      <ul class="metric-strip">
+        <li><b>6</b><span>harness checks per run</span></li>
+        <li><b>2</b><span>test sets enforced, fail to pass and pass to pass</span></li>
+        <li><b><span data-metric="byProgram.2.value"></span></b><span>model patches reviewed</span></li>
+        <li><b><span data-metric="perCase.msweLanguages"></span></b><span>languages covered</span></li>
+      </ul>
+
+      <div class="case__grid">
+        <section>
+          <h4>Context</h4>
+          <p>
+            Real repository issues are messy: implicit requirements, incidental test coupling, and environments
+            that behave differently per language. A benchmark built on them is only credible if the harness
+            around it is airtight.
+          </p>
+        </section>
+        <section>
+          <h4>My role</h4>
+          <p>
+            Evaluating model generated software solutions, validating reasoning quality and implementation
+            correctness, and identifying the benchmark failure cases that distort reported capability.
+          </p>
+        </section>
+        <section>
+          <h4>Method</h4>
+          <ul class="bullets bullets--tight">
+            <li>Read the issue first to establish the requirement, then judged the patch against it rather than against the diff alone.</li>
+            <li>Checked fail to pass and pass to pass behaviour so a fix could not smuggle in a regression.</li>
+            <li>Separated genuine failures from flaky tests and environment drift before filing a verdict.</li>
+            <li>Looked for shortcuts: edited tests, hardcoded expectations, fixture special casing.</li>
+          </ul>
+        </section>
+        <section>
+          <h4>What it improved</h4>
+          <ul class="bullets bullets--tight">
+            <li>Benchmark reliability, by isolating cases where the harness rather than the model was failing.</li>
+            <li>Accuracy of reported software engineering capability, per language rather than in aggregate.</li>
+            <li>Clearer separation between reasoning failures and environment failures in the result set.</li>
+            <li>Reproducible verdicts, so the same submission scored the same way twice.</li>
+          </ul>
+        </section>
+      </div>
+
+      <ul class="tags">
+        <li>AI benchmarking</li><li>SWE benchmark</li><li>Harness validation</li><li>Resolve rate</li>
+        <li>Regression testing</li><li>Code quality</li><li>Model assessment</li>
+      </ul>
+    </article>
+
+    <!-- Two compact cases -->
+    <div class="grid grid--2">
+      <article class="card card--work reveal" data-caps="frontend rlhf" style="--i:0">
+        <header class="work__head">
+          <p class="case__tag">Frontend generation <span class="dot" aria-hidden="true"></span> RLHF</p>
+          <h3>Andromeda UI</h3>
+          <p class="work__kicker">Can an LLM ship an enterprise grade frontend from a written specification?</p>
+        </header>
+        <ul class="metric-strip metric-strip--sm">
+          <li><b>9</b><span>rubric dimensions</span></li>
+          <li><b><span data-metric="byProgram.3.value"></span></b><span>builds evaluated</span></li>
+        </ul>
+        <p class="work__what">
+          A detailed customer style prompt describing a production web application goes in, a generated frontend
+          comes out, and the result is scored against a structured quality rubric.
+        </p>
+        <ul class="bullets bullets--tight">
+          <li>Assessed UI design, user experience, accessibility, responsiveness, and visual consistency.</li>
+          <li>Reviewed component architecture, code quality, and coverage of every explicit requirement.</li>
+          <li>Separated production ready output from output that only demos well.</li>
+          <li>Generated RLHF feedback tracing each defect to prompt ambiguity or model limitation.</li>
+        </ul>
+        <ul class="tags">
+          <li>Frontend generation</li><li>RLHF</li><li>Accessibility</li><li>Requirement coverage</li>
+        </ul>
+      </article>
+
+      <article class="card card--work reveal" data-caps="rlhf" style="--i:1">
+        <header class="work__head">
+          <p class="case__tag">Enterprise codegen <span class="dot" aria-hidden="true"></span> Preference data</p>
+          <h3>Mandolin</h3>
+          <p class="work__kicker">Enterprise software generation improved through structured RLHF workflows.</p>
+        </header>
+        <ul class="metric-strip metric-strip--sm">
+          <li><b>5</b><span>step ranking protocol</span></li>
+          <li><b><span data-metric="byProgram.4.value"></span></b><span>preference pairs ranked</span></li>
+        </ul>
+        <p class="work__what">
+          Prompt evaluation, software engineering benchmarks, and preference ranking aimed at how models handle
+          realistic enterprise engineering requests.
+        </p>
+        <ul class="bullets bullets--tight">
+          <li>Ranked competing model solutions to the same engineering prompt, with written rationale.</li>
+          <li>Assessed reasoning quality and verified implementation correctness before preferring either side.</li>
+          <li>Surfaced recurring weaknesses in state handling, error management, and requirement coverage.</li>
+          <li>Fed dataset quality improvement and iterative model optimisation.</li>
+        </ul>
+        <ul class="tags">
+          <li>RLHF</li><li>SFT</li><li>Preference ranking</li><li>Dataset curation</li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="case case--compact reveal" data-caps="agentic benchmarking">
+      <header class="case__head">
+        <p class="case__tag">RL environments <span class="dot" aria-hidden="true"></span> Under NDA</p>
+        <h3>Additional SWE Gym environments</h3>
+        <p class="case__kicker">
+          Further reinforcement learning environments in the same family as MILO-Bench: <b>Kaiju</b>,
+          <b>Kraken</b>, <b>Tesseract</b>, and <b>Valkyrie</b>. Task design and evaluation detail sit under
+          client confidentiality, so this page names them and stops there. Happy to talk through the nature of
+          the work directly.
+        </p>
+      </header>
+      <ul class="tags">
+        <li>RL environments</li><li>Agentic evaluation</li><li>Rubric scoring</li><li>Execution based scoring</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ============ ENGAGEMENT ============ -->
+<section id="engagement" class="section">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="section__kicker">07 / Engagement</p>
+      <h2 class="section__title">What you get if you bring me in</h2>
+      <p class="section__sub">
+        Four ways I usually get engaged. Each one ends in a written artefact your team can act on, not a
+        verbal impression.
+      </p>
+    </header>
+
+    <div class="grid grid--2">
+      <article class="offer reveal" style="--i:0">
+        <p class="offer__num">01</p>
+        <h3>Agent trajectory audit</h3>
+        <p>
+          I take a batch of agent runs and review them step by step against the eight checkpoints, then
+          classify every failure and quantify which classes dominate.
+        </p>
+        <ul class="deliverables">
+          <li>Per run verdicts with step level annotations</li>
+          <li>Failure distribution across the batch</li>
+          <li>Reproduction steps for each confirmed failure</li>
+          <li>Prioritised list of what to fix first</li>
+        </ul>
+      </article>
+
+      <article class="offer reveal" style="--i:1">
+        <p class="offer__num">02</p>
+        <h3>Benchmark and harness review</h3>
+        <p>
+          I stress the harness before you trust its numbers: reproducibility, patch application, regression
+          coverage, flake rate, and whether models are passing by shortcut.
+        </p>
+        <ul class="deliverables">
+          <li>Harness findings, ranked by how much they distort scores</li>
+          <li>Flaky and mis specified case list</li>
+          <li>Per language score breakdown</li>
+          <li>Recommended guardrails before the next run</li>
+        </ul>
+      </article>
+
+      <article class="offer reveal" style="--i:2">
+        <p class="offer__num">03</p>
+        <h3>Rubric design and calibration</h3>
+        <p>
+          I turn a vague quality bar into a rubric two reviewers can apply and agree on, then calibrate a
+          reviewer pool against it.
+        </p>
+        <ul class="deliverables">
+          <li>Dimension by dimension rubric with scoring anchors</li>
+          <li>Worked examples at each score level</li>
+          <li>Calibration set and disagreement resolutions</li>
+          <li>Agreement measured before and after</li>
+        </ul>
+      </article>
+
+      <article class="offer reveal" style="--i:3">
+        <p class="offer__num">04</p>
+        <h3>RLHF and SFT data quality</h3>
+        <p>
+          I go through preference and demonstration data looking for the noise that quietly teaches a reward
+          model the wrong thing.
+        </p>
+        <ul class="deliverables">
+          <li>Label noise and ambiguity report</li>
+          <li>Rewritten gold standard responses</li>
+          <li>Prompt set gaps and adversarial additions</li>
+          <li>Written rationale attached to every ranking</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="panel reveal sample">
+      <div class="panel__head">
+        <div>
+          <h3 class="panel__title">What a finding actually looks like</h3>
+          <p class="panel__sub">
+            The format every audit ships in, structured so an engineer can reproduce it without asking a
+            follow up question. Sample content below, not a real client finding.
+          </p>
+        </div>
+        <p class="panel__count">Sample</p>
+      </div>
+
+      <div class="report">
+        <div class="report__row">
+          <span class="report__key">Finding</span>
+          <span class="report__val">Completion claimed with unmet acceptance criteria</span>
+        </div>
+        <div class="report__row">
+          <span class="report__key">Class</span>
+          <span class="report__val"><span class="pill">Premature termination</span> <span class="pill">Unverified edit</span></span>
+        </div>
+        <div class="report__row">
+          <span class="report__key">Severity</span>
+          <span class="report__val"><span class="sev sev--high">High</span> reward signal would credit an incomplete solve</span>
+        </div>
+        <div class="report__row">
+          <span class="report__key">Where</span>
+          <span class="report__val">Trajectory step 27 of 34, after the third failed test run</span>
+        </div>
+        <div class="report__row">
+          <span class="report__key">Evidence</span>
+          <span class="report__val">Agent emitted a success summary while 2 of 5 stated criteria had no corresponding change in the diff. No test was executed after the final edit.</span>
+        </div>
+        <div class="report__row">
+          <span class="report__key">Reproduce</span>
+          <span class="report__val">Re run the task with the same seed, inspect steps 24 to 34, diff the final tree against the acceptance list.</span>
+        </div>
+        <div class="report__row">
+          <span class="report__key">Recommendation</span>
+          <span class="report__val">Gate termination on an explicit criteria checklist, and require a passing test run after the last edit before completion can be claimed.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="subhead reveal">
+      <h3>Practical questions</h3>
+    </div>
+    <div class="faq">
+      <details class="reveal" style="--i:0">
+        <summary>How do you handle confidentiality?</summary>
+        <p>
+          No client data, prompts, trajectories, or model outputs appear on this site or in any sample. Every
+          illustration here is written from scratch. I work under NDA as standard.
+        </p>
+      </details>
+      <details class="reveal" style="--i:1">
+        <summary>What time zones do you cover?</summary>
+        <p>
+          Based in India, working remotely with US and EU teams. I keep overlap hours with both and turn
+          review batches around on an agreed schedule.
+        </p>
+      </details>
+      <details class="reveal" style="--i:2">
+        <summary>Can you work inside our existing tooling?</summary>
+        <p>
+          Yes. I have worked in vendor annotation platforms and internal review tools, and I have built the
+          backend for evaluation workflows myself with FastAPI, PostgreSQL, and Redis, so integrating with an
+          existing pipeline is familiar territory.
+        </p>
+      </details>
+      <details class="reveal" style="--i:3">
+        <summary>What do you need from us to start?</summary>
+        <p>
+          A sample of runs or outputs, whatever quality bar already exists even if it is informal, and one
+          engineer I can ask questions of. If no rubric exists yet, writing one is usually the first task.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="section">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="section__kicker">08 / Engineering</p>
+      <h2 class="section__title">Software I have built</h2>
+      <p class="section__sub">Backend heavy projects, each replacing a process that was previously handled by hand.</p>
+    </header>
+
+    <div class="grid grid--3">
+
+      <article class="card card--proj reveal" style="--i:0">
+        <h3>InvoicePro</h3>
+        <p class="proj__problem"><span>Problem</span> Manual invoicing produced billing errors and delayed collections.</p>
+        <p class="proj__solution"><span>Solution</span> A validated invoicing service with automated document generation and status driven payment workflows, replacing manual reconciliation with one auditable flow.</p>
+        <ul class="tags tags--stack">
+          <li>Java</li><li>MySQL</li><li>REST APIs</li>
+        </ul>
+        <a class="repo-link" href="#" data-needs-url="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 5.9-1.5 5.9-6.6a5.1 5.1 0 0 0-1.4-3.5 4.8 4.8 0 0 0-.1-3.6s-1.4-.4-4.6 1.7a11.6 11.6 0 0 0-6 0C4.7 1.9 3.3 2.3 3.3 2.3a4.8 4.8 0 0 0-.1 3.6A5.1 5.1 0 0 0 1.8 9.5c0 5 2.9 6.2 5.9 6.6a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
+          Repository
+        </a>
+      </article>
+
+      <article class="card card--proj reveal" style="--i:1">
+        <h3>Employee Performance Evaluation System</h3>
+        <p class="proj__problem"><span>Problem</span> Appraisals ran on inconsistent spreadsheets with no comparable scoring basis.</p>
+        <p class="proj__solution"><span>Solution</span> A rubric based review service with weighted criteria, role scoped access, and historical trend aggregation, so managers can defend a rating with data.</p>
+        <ul class="tags tags--stack">
+          <li>Python</li><li>FastAPI</li><li>PostgreSQL</li>
+        </ul>
+        <a class="repo-link" href="#" data-needs-url="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 5.9-1.5 5.9-6.6a5.1 5.1 0 0 0-1.4-3.5 4.8 4.8 0 0 0-.1-3.6s-1.4-.4-4.6 1.7a11.6 11.6 0 0 0-6 0C4.7 1.9 3.3 2.3 3.3 2.3a4.8 4.8 0 0 0-.1 3.6A5.1 5.1 0 0 0 1.8 9.5c0 5 2.9 6.2 5.9 6.6a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
+          Repository
+        </a>
+      </article>
+
+      <article class="card card--proj reveal" style="--i:2">
+        <h3>Real-Time Location Tracker</h3>
+        <p class="proj__problem"><span>Problem</span> Polling returned stale positions and wasted request volume.</p>
+        <p class="proj__solution"><span>Solution</span> Event driven location streaming over persistent WebSockets with Redis backed state and live map rendering, cutting updates to near real time.</p>
+        <ul class="tags tags--stack">
+          <li>JavaScript</li><li>Node.js</li><li>WebSockets</li><li>Redis</li>
+        </ul>
+        <a class="repo-link" href="#" data-needs-url="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 5.9-1.5 5.9-6.6a5.1 5.1 0 0 0-1.4-3.5 4.8 4.8 0 0 0-.1-3.6s-1.4-.4-4.6 1.7a11.6 11.6 0 0 0-6 0C4.7 1.9 3.3 2.3 3.3 2.3a4.8 4.8 0 0 0-.1 3.6A5.1 5.1 0 0 0 1.8 9.5c0 5 2.9 6.2 5.9 6.6a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
+          Repository
+        </a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="section section--alt">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="section__kicker">09 / Toolkit</p>
+      <h2 class="section__title">Core competencies</h2>
+    </header>
+
+    <div class="skills">
+      <div class="skill-row reveal" style="--i:0">
+        <h3>AI evaluation</h3>
+        <ul class="chips chips--sm">
+          <li>RLHF</li><li>SFT</li><li>LLM Evaluation</li><li>AI Benchmarking</li><li>Agent Trajectory Review</li>
+          <li>Harness Validation</li><li>Failure Taxonomy</li><li>Preference Ranking</li><li>Prompt Engineering</li>
+          <li>Dataset Curation</li><li>Human Feedback</li><li>AI Alignment</li><li>Model Evaluation</li>
+          <li>AI Quality Assurance</li><li>Inter Annotator Agreement</li><li>Rubric Design</li>
+        </ul>
+      </div>
+      <div class="skill-row reveal" style="--i:1">
+        <h3>Programming</h3>
+        <ul class="chips chips--sm">
+          <li>Java</li><li>Python</li><li>JavaScript</li><li>SQL</li>
+        </ul>
+      </div>
+      <div class="skill-row reveal" style="--i:2">
+        <h3>Backend</h3>
+        <ul class="chips chips--sm">
+          <li>FastAPI</li><li>REST APIs</li><li>PostgreSQL</li><li>MySQL</li><li>Redis</li>
+        </ul>
+      </div>
+      <div class="skill-row reveal" style="--i:3">
+        <h3>Tools</h3>
+        <ul class="chips chips--sm">
+          <li>Git</li><li>GitHub</li><li>Docker</li><li>Azure DevOps</li><li>VS Code</li><li>Postman</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid grid--2 credentials">
+      <article class="card reveal" style="--i:0">
+        <h3 class="card__h">Education</h3>
+        <p class="cred__title">B.Tech, Computer Science &amp; Engineering</p>
+        <p class="cred__meta">Noida Institute of Engineering and Technology</p>
+        <p class="cred__meta">CGPA 9.2 / 10 <span class="dot" aria-hidden="true"></span> Batch of 2025</p>
+      </article>
+
+      <article class="card reveal" style="--i:1">
+        <h3 class="card__h">Certifications</h3>
+        <ul class="cred__list">
+          <li><b>Microsoft Certified: Azure AI Engineer Associate</b><span>Microsoft</span></li>
+          <li><b>Microsoft Certified: Azure AI Fundamentals</b><span>Microsoft</span></li>
+          <li><b>Cloud Computing</b><span>NPTEL</span></li>
+          <li><b>Responsive Web Design</b><span>freeCodeCamp</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="domains reveal">
+      <p class="domains__label">Achievements</p>
+      <ul class="chips">
+        <li>250+ LeetCode problems solved</li>
+        <li>Open source contributor to agentic AI and LLM benchmarking</li>
+        <li>Hackathon participant</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="section section--contact section--invert">
+  <div class="contact__glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="contact__box reveal">
+      <p class="section__kicker">10 / Contact</p>
+      <h2 class="contact__title">Building something that needs careful evaluation?</h2>
+      <p class="contact__sub">
+        I take remote contract work with AI labs and data partners across US and EU time zones, on RLHF, LLM
+        evaluation, agent trajectory review, and benchmark engineering. Email is the fastest way to reach me.
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="mailto:ch.nikhilbansal0001@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__ico"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.8 6.5 8.2 6 8.2-6"/></svg>
+          ch.nikhilbansal0001@gmail.com
+        </a>
+        <a class="btn btn--ghost" href="Nikhil_Bansal_Resume.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__ico"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Zm0 0 5 5h-5Z"/></svg>
+          One page resume
+        </a>
+      </div>
+      <p class="contact__loc">India <span class="dot" aria-hidden="true"></span> Working remotely with US and EU teams</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>© <span id="year">2026</span> Nikhil Bansal</p>
+    <p class="footer__note">AI Evaluation <span class="dot" aria-hidden="true"></span> RLHF <span class="dot" aria-hidden="true"></span> Agentic AI Benchmarking</p>
+  </div>
+</footer>
+
+<div class="palette" id="palette" aria-hidden="true">
+  <div class="palette__box" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette__field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="paletteInput" type="text" placeholder="Jump to a section, or type resume, email, theme" autocomplete="off" spellcheck="false" aria-label="Search sections">
+      <span class="kbd">Esc</span>
+    </div>
+    <ul class="palette__list" id="paletteList" role="listbox" aria-label="Results"></ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/features.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/hero.js"></script>
+</body>
+</html>

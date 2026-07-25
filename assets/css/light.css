@@ -1,0 +1,353 @@
+/* ==========================================================================
+   LIGHT THEME REFINEMENTS
+   --------------------------------------------------------------------------
+   Loaded last. Dark mode is untouched by everything in this file.
+
+   Light UI cannot borrow dark mode's depth strategy. On black, a lighter
+   surface reads as elevated on its own. On white there is nowhere lighter to
+   go, so elevation has to come from shadow, tint, and border weight instead.
+   That is what this file adds, plus the ambient colour that dark mode gets
+   for free from its glow.
+   ========================================================================== */
+
+/* ==========================================================================
+   INVERTED SECTIONS
+   The problem with the first light build was not the individual components, it
+   was that eleven sections ran white to near white with no anchor. Two dark
+   bands give the page rhythm and let the metrics read like a real dashboard.
+
+   This works by re-declaring the theme tokens on the section itself. Every
+   component inside is already built on those tokens, so the whole subtree
+   flips with no per component work. The class is inert in dark mode.
+   ========================================================================== */
+html[data-theme="light"] .section--invert {
+  --bg:            #0b1020;
+  --bg-2:          #0e1428;
+  --surface:       #141c31;
+  --surface-2:     #1a2338;
+  --border:        rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.19);
+
+  --text:          #eef2f8;
+  --text-dim:      #aab5c8;
+  --text-mute:     #7d8aa2;
+
+  --accent:        #5eead4;
+  --accent-2:      #a5b4fc;
+  --accent-soft:   rgba(94, 234, 212, 0.12);
+  --accent-line:   rgba(94, 234, 212, 0.34);
+
+  --ok:   #34d399;
+  --warn: #fbbf24;
+  --bad:  #f87171;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 38px -16px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 28px 64px -28px rgba(0, 0, 0, 0.7);
+
+  background:
+    radial-gradient(760px 380px at 88% 4%, rgba(165, 180, 252, 0.13), transparent 62%),
+    radial-gradient(680px 340px at 4% 96%, rgba(94, 234, 212, 0.11), transparent 60%),
+    linear-gradient(180deg, #0b1020 0%, #0d1327 100%);
+  color: var(--text);
+  border-top: 1px solid rgba(15, 23, 42, 0.16);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.16);
+}
+
+/* the light specific overrides further down hard code pale values, so they have
+   to be re-stated inside an inverted section */
+html[data-theme="light"] .section--invert .panel__head {
+  background: linear-gradient(180deg, #18203a 0%, #131a2d 100%);
+}
+html[data-theme="light"] .section--invert .kpi:hover { background: #1a2338; }
+html[data-theme="light"] .section--invert .bar__track,
+html[data-theme="light"] .section--invert .ck__track,
+html[data-theme="light"] .section--invert .fn__track {
+  background: #1b2440;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+html[data-theme="light"] .section--invert .bar__fill,
+html[data-theme="light"] .section--invert .fn__fill {
+  background: linear-gradient(90deg, #5eead4, #a5b4fc);
+}
+html[data-theme="light"] .section--invert .lang { background: #1a2338; }
+html[data-theme="light"] .section--invert .lang.is-covered {
+  background: rgba(94, 234, 212, 0.12);
+  border-color: rgba(94, 234, 212, 0.36);
+}
+html[data-theme="light"] .section--invert .chips li,
+html[data-theme="light"] .section--invert .icon-btn { box-shadow: none; }
+html[data-theme="light"] .section--invert .kpis,
+html[data-theme="light"] .section--invert .panel { box-shadow: var(--shadow-md); }
+html[data-theme="light"] .section--invert .chart-empty { background: #0e1428; }
+
+/* the closing call to action gets the same treatment plus a warmer glow */
+html[data-theme="light"] .section--contact.section--invert .contact__glow {
+  background: radial-gradient(circle, rgba(94, 234, 212, 0.16), transparent 66%);
+}
+html[data-theme="light"] .section--invert .btn--primary {
+  background: linear-gradient(135deg, #5eead4, #7dd3fc);
+  color: #04120f;
+  box-shadow: 0 8px 26px -10px rgba(94, 234, 212, 0.55);
+}
+html[data-theme="light"] .section--invert .btn--ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text);
+  box-shadow: none;
+}
+html[data-theme="light"] .section--invert .btn--ghost:hover {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+/* ---------------- Ambient page colour ---------------- */
+/* Dark mode has a luminous glow behind the hero. On white that reads as
+   nothing, so light mode gets a soft two colour wash at the top of the page. */
+html[data-theme="light"] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1100px 620px at 84% -10%, rgba(79, 70, 229, 0.16), transparent 60%),
+    radial-gradient(940px 560px at 2% -6%,  rgba(13, 148, 136, 0.18), transparent 58%),
+    radial-gradient(700px 420px at 60% 22%, rgba(56, 189, 248, 0.09), transparent 62%);
+  background-repeat: no-repeat;
+}
+
+/* Alternating sections get a gradient rather than a flat fill, so the page
+   has some vertical movement instead of reading as stacked grey bands. */
+html[data-theme="light"] .section--alt {
+  background:
+    radial-gradient(900px 420px at 92% 0%, rgba(79, 70, 229, 0.07), transparent 60%),
+    linear-gradient(180deg, #e7ecf6 0%, #dfe6f2 100%);
+  border-block-color: rgba(15, 23, 42, 0.09);
+}
+
+/* Panel headers pick up a hint of the accent instead of reading plain grey,
+   which is most of what made the panels feel like empty boxes. */
+html[data-theme="light"] .panel__head {
+  background:
+    linear-gradient(180deg, rgba(13, 148, 136, 0.055) 0%, rgba(79, 70, 229, 0.035) 100%),
+    linear-gradient(180deg, #ffffff 0%, #f7f9fd 100%);
+  border-bottom-color: rgba(15, 23, 42, 0.09);
+}
+
+/* A hairline of accent along the top of every card, visible on hover. Cheap way
+   to make a white rectangle feel designed rather than default. */
+html[data-theme="light"] .card,
+html[data-theme="light"] .panel,
+html[data-theme="light"] .case,
+html[data-theme="light"] .offer {
+  position: relative;
+  overflow: hidden;
+}
+html[data-theme="light"] .card::after,
+html[data-theme="light"] .panel::after,
+html[data-theme="light"] .case::after,
+html[data-theme="light"] .offer::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2) 60%, transparent);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+  pointer-events: none;
+}
+html[data-theme="light"] .card:hover::after,
+html[data-theme="light"] .panel:hover::after,
+html[data-theme="light"] .case:hover::after,
+html[data-theme="light"] .offer:hover::after { opacity: 0.85; }
+
+/* the ribbon sits above the card edge, so the card cannot clip it */
+html[data-theme="light"] .case--feature { overflow: visible; }
+
+/* ---------------- Hero ---------------- */
+/* Was near black to mid grey, which is what made the name look washed out.
+   Now it travels through deep teal, so it reads as deliberate colour. */
+html[data-theme="light"] .hero__name {
+  background: linear-gradient(148deg, #0b1220 6%, #124e4c 46%, #0d9488 96%);
+  -webkit-background-clip: text;
+          background-clip: text;
+}
+
+html[data-theme="light"] .hero__glow {
+  opacity: 1;
+  background:
+    radial-gradient(44% 44% at 26% 40%, rgba(13, 148, 136, 0.20), transparent 70%),
+    radial-gradient(40% 40% at 74% 26%, rgba(79, 70, 229, 0.17), transparent 70%);
+  filter: blur(40px);
+}
+
+/* the grid was drawn with --border at 0.10 alpha, effectively invisible */
+html[data-theme="light"] .hero__grid {
+  opacity: 1;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+}
+
+/* deeper node colour plus more opacity, so the neural field actually shows */
+html[data-theme="light"] .hero__canvas { opacity: 0.82; }
+
+html[data-theme="light"] .eyebrow {
+  box-shadow: var(--shadow-sm);
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+/* ---------------- Elevation, the main fix ---------------- */
+html[data-theme="light"] .card,
+html[data-theme="light"] .panel,
+html[data-theme="light"] .case,
+html[data-theme="light"] .offer,
+html[data-theme="light"] .tax,
+html[data-theme="light"] .stage,
+html[data-theme="light"] .skills,
+html[data-theme="light"] .stats,
+html[data-theme="light"] .kpis,
+html[data-theme="light"] .metric-strip,
+html[data-theme="light"] .faq details {
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-theme="light"] .card:hover,
+html[data-theme="light"] .case:hover,
+html[data-theme="light"] .offer:hover,
+html[data-theme="light"] .tax:hover,
+html[data-theme="light"] .stage:hover,
+html[data-theme="light"] .stage:focus-visible {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+/* Grid style groups: tiles go pure white so the whole group reads as one
+   lifted panel sitting on the tinted page. */
+html[data-theme="light"] .stat,
+html[data-theme="light"] .metric-strip li {
+  background: var(--surface);
+}
+html[data-theme="light"] .stat:hover { background: var(--surface-2); }
+
+html[data-theme="light"] .panel__head {
+  background: linear-gradient(180deg, #fbfcfe 0%, #f3f6fb 100%);
+}
+
+html[data-theme="light"] .checklist li:hover,
+html[data-theme="light"] .kpi:hover { background: #f7f9fd; }
+
+html[data-theme="light"] .checklist__catch {
+  background: #fff;
+  border-color: rgba(15, 23, 42, 0.11);
+}
+
+/* ---------------- Contrast on coloured fills ---------------- */
+/* Light mode's --accent-2 is indigo 600, dark enough that the near black text
+   dark mode uses fails on it. Deepen the gradient and switch to white. */
+html[data-theme="light"] .brand__mark,
+html[data-theme="light"] .case__ribbon {
+  background: linear-gradient(140deg, #0f766e, #4338ca);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .btn--primary {
+  box-shadow: 0 6px 18px -8px rgba(13, 148, 136, 0.55);
+}
+html[data-theme="light"] .btn--primary:hover {
+  box-shadow: 0 14px 30px -12px rgba(13, 148, 136, 0.55);
+}
+
+html[data-theme="light"] .btn--ghost { box-shadow: var(--shadow-sm); }
+
+html[data-theme="light"] .filterbar button { box-shadow: var(--shadow-sm); }
+html[data-theme="light"] .filterbar button.is-active {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+  box-shadow: 0 4px 12px -4px rgba(15, 118, 110, 0.5);
+}
+
+html[data-theme="light"] ::selection { background: #99f6e4; color: #0b1220; }
+
+/* ---------------- Terminal stays dark ---------------- */
+/* A dark code panel on a light page is a deliberate focal point, and it keeps
+   the verdict colours legible instead of washing them out on white. */
+html[data-theme="light"] .term {
+  background: #0c1017;
+  border-color: rgba(15, 23, 42, 0.16);
+  box-shadow: var(--shadow-md);
+}
+html[data-theme="light"] .term__bar {
+  background: #141a23;
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+html[data-theme="light"] .term__dots i { background: rgba(255, 255, 255, 0.17); }
+html[data-theme="light"] .term__name { color: #8a94a6; }
+html[data-theme="light"] .term__cmd { color: #e6edf3; }
+html[data-theme="light"] .term__out { color: #8a94a6; }
+html[data-theme="light"] .term__prompt { color: #2dd4bf; }
+html[data-theme="light"] .term__note { color: #7d8798; }
+html[data-theme="light"] .term__done {
+  color: #2dd4bf;
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+html[data-theme="light"] .term__replay {
+  color: #2dd4bf;
+  border-color: rgba(45, 212, 191, 0.42);
+  background: rgba(45, 212, 191, 0.12);
+}
+html[data-theme="light"] .term__replay:hover { background: #2dd4bf; color: #06120f; }
+
+/* ---------------- Charts and small surfaces ---------------- */
+html[data-theme="light"] .bar__track {
+  background: #eaeff7;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+html[data-theme="light"] .bar__fill {
+  background: linear-gradient(90deg, #0d9488, #4f46e5);
+}
+
+html[data-theme="light"] .glossary article { background: var(--surface); }
+html[data-theme="light"] .lang { background: #f2f5fa; }
+html[data-theme="light"] .lang.is-covered {
+  background: rgba(13, 148, 136, 0.10);
+  border-color: rgba(13, 148, 136, 0.36);
+}
+
+html[data-theme="light"] .chips li { box-shadow: var(--shadow-sm); }
+html[data-theme="light"] .chips li:hover { background: rgba(13, 148, 136, 0.09); }
+
+html[data-theme="light"] .tags li {
+  background: #f2f5fa;
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+/* ---------------- Nav and overlays ---------------- */
+html[data-theme="light"] .nav.is-stuck {
+  background: rgba(248, 250, 253, 0.86);
+  border-bottom-color: rgba(15, 23, 42, 0.09);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04), 0 8px 24px -18px rgba(15, 23, 42, 0.30);
+}
+html[data-theme="light"] .icon-btn { box-shadow: var(--shadow-sm); }
+html[data-theme="light"] .kbd { background: #f2f5fa; }
+
+html[data-theme="light"] .palette { background: rgba(15, 23, 42, 0.28); }
+html[data-theme="light"] .palette__box { box-shadow: var(--shadow-lg); }
+html[data-theme="light"] .palette__list li.is-active { background: rgba(13, 148, 136, 0.10); }
+
+html[data-theme="light"] .toast { box-shadow: var(--shadow-lg); }
+
+/* ---------------- Report and severity ---------------- */
+html[data-theme="light"] .sev--high {
+  color: #b91c1c;
+  background: rgba(185, 28, 28, 0.09);
+  border-color: rgba(185, 28, 28, 0.26);
+}
+
+html[data-theme="light"] .timeline .tl-item__marker span {
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.14);
+}
+
+/* ---------------- Footer ---------------- */
+html[data-theme="light"] .footer {
+  background: transparent;
+  border-top-color: rgba(15, 23, 42, 0.09);
+}
