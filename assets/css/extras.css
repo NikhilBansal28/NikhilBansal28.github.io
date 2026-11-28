@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Extras: hero terminal card, folding detail blocks, floating contact button.
+   Uses the theme tokens from styles.css so it follows light and dark themes.
+   ========================================================================== */
+
+/* ---- Hero split -------------------------------------------------------- */
+.hero__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: center;
+}
+.hero__copy { min-width: 0; }
+.hero__card { min-width: 0; }
+.hero__split + .stats { margin-top: clamp(36px, 6vh, 60px); }
+
+.tb {
+  margin: 0;
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--accent-soft), 0 0 60px -20px var(--accent-line);
+  backdrop-filter: blur(6px);
+}
+.tb__body { padding: 18px clamp(14px, 2vw, 20px) 14px; min-height: 252px; }
+.tb__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  opacity: 0;
+  transform: translateY(4px);
+  animation: tb-in 0.45s var(--ease) forwards;
+  animation-delay: var(--d, 0s);
+}
+.tb__line + .tb__line { margin-top: 3px; }
+.tb__line .term__cmd { flex: 1 1 auto; }
+.tb__line .term__out { flex: 1 1 auto; }
+.tb__line .term__prompt { margin-right: 0; }
+.tb__cursor i {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  background: var(--accent);
+  transform: translateY(2px);
+  animation: tb-blink 1.1s steps(1) infinite;
+}
+@keyframes tb-in { to { opacity: 1; transform: none; } }
+@keyframes tb-blink { 50% { opacity: 0; } }
+
+.tb__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+.tb__stats div { padding: 12px clamp(12px, 1.8vw, 18px); }
+.tb__stats div + div { border-left: 1px solid var(--border); }
+.tb__stats dt {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+.tb__stats dd { margin: 4px 0 0; font-weight: 700; font-size: 17px; color: var(--accent); }
+.tb__note { margin-top: 10px; font-size: 12px; color: var(--text-mute); }
+
+@media (max-width: 1040px) {
+  .hero__split { grid-template-columns: 1fr; }
+  .hero__card { max-width: 620px; }
+}
+@media (max-width: 560px) {
+  .tb__stats dd { font-size: 15px; }
+  .tb__body { min-height: 0; }
+}
+
+/* ---- Folding detail blocks -------------------------------------------- */
+.fold {
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.25s var(--ease);
+}
+.fold:hover, .fold[open] { border-color: var(--border-strong); }
+.fold > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px clamp(16px, 2.4vw, 22px);
+  font-weight: 600;
+  color: var(--text);
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary > span:first-child { flex: 1 1 auto; }
+.fold > summary::after {
+  content: "+";
+  font-family: var(--mono);
+  font-size: 18px;
+  line-height: 1;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.fold[open] > summary::after { content: "\2212"; }
+.fold[open] > summary { border-bottom: 1px solid var(--border); }
+.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius); }
+.fold__hint {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  font-weight: 400;
+}
+.fold__body { padding: clamp(16px, 2.4vw, 22px); }
+.fold__body > :first-child { margin-top: 0; }
+
+.fold--case { margin-top: 22px; background: transparent; }
+.fold--case > summary { color: var(--accent); font-size: 14.5px; }
+.fold--case .case__grid { margin-top: 0; }
+
+@media (max-width: 560px) { .fold__hint { display: none; } }
+
+/* ---- Floating contact button ------------------------------------------ */
+.fab {
+  position: fixed;
+  right: clamp(14px, 2.4vw, 28px);
+  bottom: clamp(14px, 2.4vw, 28px);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: 14px;
+  color: #05070a;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 16px 36px -14px var(--accent-line), var(--shadow-md);
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.fab.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.fab:hover { transform: translateY(-2px); }
+.fab svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 560px) { .fab span { display: none; } .fab { padding: 13px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tb__line { animation: none; opacity: 1; transform: none; }
+  .tb__cursor i { animation: none; }
+  .fab { transition: none; }
+}
+@media print { .fab, .hero__card { display: none; } }
+
+/* ---- Fit adjustments ---------------------------------------------------- */
+.hero__copy .hero__name { font-size: clamp(42px, 5.6vw, 80px); white-space: nowrap; }
+.fold--case + .tags { margin-top: 18px; }
+@media (max-width: 420px) { .hero__copy .hero__name { white-space: normal; } }
+.nav__links a { white-space: nowrap; }
+@media (max-width: 1140px) { .nav__links a { padding-inline: 8px; font-size: 13px; } }
