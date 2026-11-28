@@ -80,10 +80,10 @@ toggle automatically. To tune it, change `LINK_DIST`, the node divisor in `seed(
    you worked across all five gyms plus the four evaluation programs. Lower it if that is not accurate, and
    remove any environment you did not personally work on.
 4. **Check what you are allowed to name.** MILO-Bench, Kaiju, Kraken, Tesseract, and Valkyrie appear on the
-   public Ethara.AI site, so the names are public. Claiming personal contribution is a different statement.
+   public site of the company that runs them, so the names are public. Claiming personal contribution is a different statement.
    Confirm with your employer that naming them on a personal portfolio is acceptable, especially alongside
    the words "under NDA".
-5. **Employer name.** The page and the resume both say Ethara AI (Gurugram, Haryana).
+5. **Employer name.** The site does not name an employer. The resume PDF does.
 6. **Confirm the project tech stacks** on the three software projects, and the certification names.
 7. **Keep the resume PDF in sync.** `Nikhil_Bansal_Resume.pdf` here is a copy. Re-copy it after any resume
    change or the download button serves a stale file.
