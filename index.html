@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nikhil Bansal | AI Evaluation, RLHF, Agentic AI Benchmarking</title>
-<meta name="description" content="Software Engineer working on the evaluation side of production AI systems: agent trajectory review, benchmark harnesses, RLHF, supervised fine-tuning, and LLM evaluation.">
+<title>Nikhil Bansal | AI Evaluation, Data Annotation, RLHF, LLM Benchmarking</title>
+<meta name="description" content="Software Engineer working on the evaluation side of production AI systems: data annotation, agent trajectory review, benchmark harnesses, RLHF, supervised fine-tuning, and LLM evaluation.">
 <meta name="author" content="Nikhil Bansal">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nikhil Bansal | AI Evaluation, RLHF, Agentic AI Benchmarking">
-<meta property="og:description" content="Agent trajectory evaluation, benchmark harness work, RLHF and SFT data quality, and LLM evaluation for production AI systems.">
+<meta property="og:title" content="Nikhil Bansal | AI Evaluation, Data Annotation, RLHF, LLM Benchmarking">
+<meta property="og:description" content="Agent trajectory evaluation, benchmark task authoring, data annotation, RLHF and SFT data quality, and LLM evaluation for production AI systems.">
 
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/features.css">
@@ -74,7 +74,7 @@
     <h1 class="hero__name reveal">Nikhil Bansal</h1>
 
     <p class="hero__role reveal">
-      AI Evaluation <i>/</i> RLHF <i>/</i> Agent Trajectory Review <i>/</i> LLM Benchmarking
+      AI Evaluation <i>/</i> Data Annotation <i>/</i> RLHF <i>/</i> Agent Trajectory Review <i>/</i> LLM Benchmarking
     </p>
 
     <p class="hero__focus reveal">
@@ -82,10 +82,10 @@
     </p>
 
     <p class="hero__lede reveal">
-      I work on the evaluation side of production AI systems. I review autonomous agent trajectories step by
-      step, run model output against structured rubrics, and dig into benchmark harnesses to find out whether a
-      reported score means the model actually solved the task. The output of that work is training signal:
-      preference data, failure taxonomies, and repaired datasets that a research team can act on.
+      I work on the evaluation side of production AI systems. I annotate and rank model output against
+      structured rubrics, review autonomous agent trajectories step by step, and author benchmark tasks that
+      frontier models genuinely fail, including 400+ for Terminal-Bench 3.0. The output of that work is
+      training signal: preference data, failure taxonomies, and repaired datasets that a research team can act on.
     </p>
 
     <div class="hero__cta reveal">
@@ -97,7 +97,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__ico"><path d="M4 18V7m5 11V4m5 14v-8m5 8V9"/></svg>
         See the evaluation work
       </a>
-      <button class="btn btn--quiet" id="copyEmail" type="button" data-email="ch.nikhilbansal0001@gmail.com">
+      <button class="btn btn--quiet" id="copyEmail" type="button" data-email="er.nikhilbansal21@gmail.com">
         <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__ico"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.4A2.4 2.4 0 0 0 4 5.4v6.1A2.5 2.5 0 0 0 6.5 14"/></svg>
         <span id="copyEmailLabel">Copy email</span>
       </button>
@@ -117,8 +117,8 @@
         <dd><span class="stat__num" data-metric="structural.failureClasses"></span> catalogued and tracked</dd>
       </div>
       <div class="stat">
-        <dt>Benchmark languages</dt>
-        <dd><span class="stat__num">8</span> in scope on MILO-Bench</dd>
+        <dt>Terminal-Bench 3.0 tasks</dt>
+        <dd><span class="stat__num">400+</span> authored, 20+ per week</dd>
       </div>
     </dl>
   </div>
@@ -549,15 +549,15 @@
         <div class="tl-item__body">
           <div class="tl-item__head">
             <h3>Software Engineer</h3>
-            <p class="tl-item__org">Scale AI</p>
-            <p class="tl-item__meta">February 2025 to Present <span class="dot" aria-hidden="true"></span> Remote</p>
+            <p class="tl-item__org">Ethara AI</p>
+            <p class="tl-item__meta">February 2025 to Present <span class="dot" aria-hidden="true"></span> Gurugram, Haryana</p>
           </div>
           <p class="tl-item__intro">
-            AI evaluation, RLHF workflows, and benchmark engineering for production large language models.
+            AI evaluation, data annotation, RLHF workflows, and benchmark engineering for production large language models.
           </p>
           <ul class="bullets">
             <li>
-              <b>Evaluated LLM outputs</b> on reasoning validity, code correctness, instruction following, and
+              <b>Annotated and evaluated LLM outputs</b> on reasoning validity, code correctness, instruction following, and
               requirement coverage using structured rubrics, producing the annotated preference data used in
               downstream RLHF and SFT training cycles.
             </li>
@@ -604,8 +604,8 @@
       <p class="section__kicker">06 / Case studies</p>
       <h2 class="section__title">Public AI programs I have contributed to</h2>
       <p class="section__sub">
-        Four evaluation efforts across autonomous agents, multilingual software engineering benchmarks, generated
-        frontends, and enterprise code generation. Implementation details belonging to the programs themselves
+        Evaluation efforts across terminal agents, autonomous software engineering agents, multilingual
+        benchmarks, generated frontends, and enterprise code generation. Implementation details belonging to the programs themselves
         stay off this page.
       </p>
     </header>
@@ -694,6 +694,67 @@
     </article>
 
     <!-- OpenClaw -->
+    <!-- Terminal-Bench 3.0 -->
+    <article class="case reveal" data-caps="agentic benchmarking harness">
+      <header class="case__head">
+        <p class="case__tag">Benchmarking <span class="dot" aria-hidden="true"></span> Terminal agents</p>
+        <h3>Terminal-Bench 3.0</h3>
+        <p class="case__kicker">
+          A benchmark for autonomous terminal based AI agents, built from multi step command line tasks that
+          are verified by execution rather than by reading the agent's summary.
+        </p>
+      </header>
+
+      <ul class="metric-strip">
+        <li><b>400+</b><span>tasks authored</span></li>
+        <li><b>20+</b><span>tasks per week, sustained</span></li>
+        <li><b>1</b><span>frontier model each task had to defeat</span></li>
+        <li><b>100%</b><span>judge reviewed before acceptance</span></li>
+      </ul>
+
+      <div class="case__grid">
+        <section>
+          <h4>Context</h4>
+          <p>
+            A terminal benchmark is only useful while frontier models still fail it for real reasons. A task
+            that is merely confusing, or one the model can pass by gaming the verifier, measures nothing.
+            Every task has to be hard, fair, and checkable.
+          </p>
+        </section>
+        <section>
+          <h4>My role</h4>
+          <p>
+            Authoring tasks end to end: the instruction, the working environment, and the task specific tests
+            that decide pass or fail. Each task was accepted only after judge review of agent trajectories,
+            and only if it exposed a genuine failure of a frontier model (Claude Opus 5).
+          </p>
+        </section>
+        <section>
+          <h4>Method</h4>
+          <ul class="bullets bullets--tight">
+            <li>Designed multi step command line tasks where the difficulty comes from the work, not from an ambiguous instruction.</li>
+            <li>Wrote task specific tests so completion is verified from artifacts the agent leaves behind.</li>
+            <li>Read the failing trajectories to confirm the model failed on capability, not on a broken environment.</li>
+            <li>Assessed runs for execution accuracy, tool use, planning, and end to end task completion.</li>
+          </ul>
+        </section>
+        <section>
+          <h4>What it demonstrates</h4>
+          <ul class="bullets bullets--tight">
+            <li>Sustained output: 20+ accepted tasks a week across 400+ tasks.</li>
+            <li>Judgement about what makes a failure genuine rather than an artefact of the harness.</li>
+            <li>Verification discipline: every pass or fail is backed by a test, not an impression.</li>
+            <li>Working knowledge of how frontier agents break on long command line work.</li>
+          </ul>
+        </section>
+      </div>
+
+      <ul class="tags">
+        <li>Terminal agents</li><li>Benchmark task authoring</li><li>Artifact based verification</li>
+        <li>Task specific tests</li><li>Trajectory review</li><li>Frontier model failure analysis</li>
+      </ul>
+    </article>
+
     <article class="case reveal" data-caps="agentic">
       <header class="case__head">
         <p class="case__tag">Agentic AI <span class="dot" aria-hidden="true"></span> Open source</p>
@@ -1046,19 +1107,19 @@
     <header class="section__head reveal">
       <p class="section__kicker">08 / Engineering</p>
       <h2 class="section__title">Software I have built</h2>
-      <p class="section__sub">Backend heavy projects, each replacing a process that was previously handled by hand.</p>
+      <p class="section__sub">Projects built end to end, each replacing a process that was previously handled by hand. Source is public on GitHub.</p>
     </header>
 
     <div class="grid grid--3">
 
       <article class="card card--proj reveal" style="--i:0">
         <h3>InvoicePro</h3>
-        <p class="proj__problem"><span>Problem</span> Manual invoicing produced billing errors and delayed collections.</p>
-        <p class="proj__solution"><span>Solution</span> A validated invoicing service with automated document generation and status driven payment workflows, replacing manual reconciliation with one auditable flow.</p>
+        <p class="proj__problem"><span>Problem</span> Invoices built by hand are slow, and totals and numbering go wrong.</p>
+        <p class="proj__solution"><span>Solution</span> A browser based invoice generator with automatic tax and total calculation, live preview, signature upload, and one click PDF export, running fully client side.</p>
         <ul class="tags tags--stack">
-          <li>Java</li><li>MySQL</li><li>REST APIs</li>
+          <li>JavaScript</li><li>HTML</li><li>CSS</li><li>Bootstrap</li><li>html2pdf.js</li>
         </ul>
-        <a class="repo-link" href="#" data-needs-url="true">
+        <a class="repo-link" href="https://github.com/NikhilBansal28/InvoicePro-By-NikhilBansal" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 5.9-1.5 5.9-6.6a5.1 5.1 0 0 0-1.4-3.5 4.8 4.8 0 0 0-.1-3.6s-1.4-.4-4.6 1.7a11.6 11.6 0 0 0-6 0C4.7 1.9 3.3 2.3 3.3 2.3a4.8 4.8 0 0 0-.1 3.6A5.1 5.1 0 0 0 1.8 9.5c0 5 2.9 6.2 5.9 6.6a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
           Repository
         </a>
@@ -1066,12 +1127,12 @@
 
       <article class="card card--proj reveal" style="--i:1">
         <h3>Employee Performance Evaluation System</h3>
-        <p class="proj__problem"><span>Problem</span> Appraisals ran on inconsistent spreadsheets with no comparable scoring basis.</p>
-        <p class="proj__solution"><span>Solution</span> A rubric based review service with weighted criteria, role scoped access, and historical trend aggregation, so managers can defend a rating with data.</p>
+        <p class="proj__problem"><span>Problem</span> Employee records and appraisal notes were scattered across spreadsheets.</p>
+        <p class="proj__solution"><span>Solution</span> A desktop HR application with login, employee record management, searchable and printable employee lists, and a 360 degree feedback module with performance ratings, backed by MySQL.</p>
         <ul class="tags tags--stack">
-          <li>Python</li><li>FastAPI</li><li>PostgreSQL</li>
+          <li>Java</li><li>Swing</li><li>MySQL</li><li>JDBC</li>
         </ul>
-        <a class="repo-link" href="#" data-needs-url="true">
+        <a class="repo-link" href="https://github.com/NikhilBansal28/Employee-Management-System" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 5.9-1.5 5.9-6.6a5.1 5.1 0 0 0-1.4-3.5 4.8 4.8 0 0 0-.1-3.6s-1.4-.4-4.6 1.7a11.6 11.6 0 0 0-6 0C4.7 1.9 3.3 2.3 3.3 2.3a4.8 4.8 0 0 0-.1 3.6A5.1 5.1 0 0 0 1.8 9.5c0 5 2.9 6.2 5.9 6.6a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
           Repository
         </a>
@@ -1080,11 +1141,11 @@
       <article class="card card--proj reveal" style="--i:2">
         <h3>Real-Time Location Tracker</h3>
         <p class="proj__problem"><span>Problem</span> Polling returned stale positions and wasted request volume.</p>
-        <p class="proj__solution"><span>Solution</span> Event driven location streaming over persistent WebSockets with Redis backed state and live map rendering, cutting updates to near real time.</p>
+        <p class="proj__solution"><span>Solution</span> Event driven location streaming over persistent WebSockets with live map rendering: each device pushes its position and every client sees the markers move in real time.</p>
         <ul class="tags tags--stack">
-          <li>JavaScript</li><li>Node.js</li><li>WebSockets</li><li>Redis</li>
+          <li>JavaScript</li><li>Node.js</li><li>Express</li><li>Socket.IO</li><li>Leaflet</li>
         </ul>
-        <a class="repo-link" href="#" data-needs-url="true">
+        <a class="repo-link" href="https://github.com/NikhilBansal28/RealTime-Tracker-Using-NodeJs" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 5.9-1.5 5.9-6.6a5.1 5.1 0 0 0-1.4-3.5 4.8 4.8 0 0 0-.1-3.6s-1.4-.4-4.6 1.7a11.6 11.6 0 0 0-6 0C4.7 1.9 3.3 2.3 3.3 2.3a4.8 4.8 0 0 0-.1 3.6A5.1 5.1 0 0 0 1.8 9.5c0 5 2.9 6.2 5.9 6.6a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
           Repository
         </a>
@@ -1106,28 +1167,35 @@
       <div class="skill-row reveal" style="--i:0">
         <h3>AI evaluation</h3>
         <ul class="chips chips--sm">
-          <li>RLHF</li><li>SFT</li><li>LLM Evaluation</li><li>AI Benchmarking</li><li>Agent Trajectory Review</li>
-          <li>Harness Validation</li><li>Failure Taxonomy</li><li>Preference Ranking</li><li>Prompt Engineering</li>
-          <li>Dataset Curation</li><li>Human Feedback</li><li>AI Alignment</li><li>Model Evaluation</li>
-          <li>AI Quality Assurance</li><li>Inter Annotator Agreement</li><li>Rubric Design</li>
+          <li>RLHF</li><li>SFT</li><li>LLM Evaluation</li><li>AI Benchmarking</li><li>Benchmark Task Authoring</li>
+          <li>Agent Trajectory Review</li><li>Harness Validation</li><li>Failure Taxonomy</li><li>Preference Ranking</li>
+          <li>Rubric Design</li><li>Adversarial Testing</li><li>Prompt Engineering</li><li>Human in the Loop Evaluation</li>
+          <li>Model Evaluation</li><li>AI Quality Assurance</li>
         </ul>
       </div>
       <div class="skill-row reveal" style="--i:1">
+        <h3>Data annotation</h3>
+        <ul class="chips chips--sm">
+          <li>Data Labeling</li><li>Annotation Guidelines</li><li>QA Review</li><li>Gold Standard Responses</li>
+          <li>Dataset Curation</li><li>Calibration</li><li>Inter Annotator Agreement</li><li>Human Feedback</li>
+        </ul>
+      </div>
+      <div class="skill-row reveal" style="--i:2">
         <h3>Programming</h3>
         <ul class="chips chips--sm">
           <li>Java</li><li>Python</li><li>JavaScript</li><li>SQL</li>
         </ul>
       </div>
-      <div class="skill-row reveal" style="--i:2">
+      <div class="skill-row reveal" style="--i:3">
         <h3>Backend</h3>
         <ul class="chips chips--sm">
-          <li>FastAPI</li><li>REST APIs</li><li>PostgreSQL</li><li>MySQL</li><li>Redis</li>
+          <li>FastAPI</li><li>REST APIs</li><li>Node.js</li><li>PostgreSQL</li><li>MySQL</li><li>Redis</li>
         </ul>
       </div>
-      <div class="skill-row reveal" style="--i:3">
+      <div class="skill-row reveal" style="--i:4">
         <h3>Tools</h3>
         <ul class="chips chips--sm">
-          <li>Git</li><li>GitHub</li><li>Docker</li><li>Azure DevOps</li><li>VS Code</li><li>Postman</li>
+          <li>Git</li><li>GitHub</li><li>Docker</li><li>Azure DevOps</li><li>Postman</li>
         </ul>
       </div>
     </div>
@@ -1137,7 +1205,7 @@
         <h3 class="card__h">Education</h3>
         <p class="cred__title">B.Tech, Computer Science &amp; Engineering</p>
         <p class="cred__meta">Noida Institute of Engineering and Technology</p>
-        <p class="cred__meta">CGPA 9.2 / 10 <span class="dot" aria-hidden="true"></span> Batch of 2025</p>
+        <p class="cred__meta">CGPA 9.2 / 10 <span class="dot" aria-hidden="true"></span> 2021 to 2025</p>
       </article>
 
       <article class="card reveal" style="--i:1">
@@ -1146,7 +1214,6 @@
           <li><b>Microsoft Certified: Azure AI Engineer Associate</b><span>Microsoft</span></li>
           <li><b>Microsoft Certified: Azure AI Fundamentals</b><span>Microsoft</span></li>
           <li><b>Cloud Computing</b><span>NPTEL</span></li>
-          <li><b>Responsive Web Design</b><span>freeCodeCamp</span></li>
         </ul>
       </article>
     </div>
@@ -1154,9 +1221,8 @@
     <div class="domains reveal">
       <p class="domains__label">Achievements</p>
       <ul class="chips">
+        <li>400+ Terminal-Bench 3.0 tasks authored</li>
         <li>250+ LeetCode problems solved</li>
-        <li>Open source contributor to agentic AI and LLM benchmarking</li>
-        <li>Hackathon participant</li>
       </ul>
     </div>
   </div>
@@ -1171,16 +1237,24 @@
       <h2 class="contact__title">Building something that needs careful evaluation?</h2>
       <p class="contact__sub">
         I take remote contract work with AI labs and data partners across US and EU time zones, on RLHF, LLM
-        evaluation, agent trajectory review, and benchmark engineering. Email is the fastest way to reach me.
+        evaluation, data annotation, agent trajectory review, and benchmark engineering. Email is the fastest way to reach me.
       </p>
       <div class="hero__cta">
-        <a class="btn btn--primary" href="mailto:ch.nikhilbansal0001@gmail.com">
+        <a class="btn btn--primary" href="mailto:er.nikhilbansal21@gmail.com">
           <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__ico"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.8 6.5 8.2 6 8.2-6"/></svg>
-          ch.nikhilbansal0001@gmail.com
+          er.nikhilbansal21@gmail.com
         </a>
         <a class="btn btn--ghost" href="Nikhil_Bansal_Resume.pdf" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__ico"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Zm0 0 5 5h-5Z"/></svg>
           One page resume
+        </a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/nikhilbansal28/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__ico"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-3.6a2.4 2.4 0 0 1 4.8 0V17M12 10.5V17"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn btn--ghost" href="https://github.com/NikhilBansal28" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__ico"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 5.9-1.5 5.9-6.6a5.1 5.1 0 0 0-1.4-3.5 4.8 4.8 0 0 0-.1-3.6s-1.4-.4-4.6 1.7a11.6 11.6 0 0 0-6 0C4.7 1.9 3.3 2.3 3.3 2.3a4.8 4.8 0 0 0-.1 3.6A5.1 5.1 0 0 0 1.8 9.5c0 5 2.9 6.2 5.9 6.6a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
+          GitHub
         </a>
       </div>
       <p class="contact__loc">India <span class="dot" aria-hidden="true"></span> Working remotely with US and EU teams</p>
@@ -1193,7 +1267,7 @@
 <footer class="footer">
   <div class="container footer__inner">
     <p>© <span id="year">2026</span> Nikhil Bansal</p>
-    <p class="footer__note">AI Evaluation <span class="dot" aria-hidden="true"></span> RLHF <span class="dot" aria-hidden="true"></span> Agentic AI Benchmarking</p>
+    <p class="footer__note">AI Evaluation <span class="dot" aria-hidden="true"></span> Data Annotation <span class="dot" aria-hidden="true"></span> RLHF <span class="dot" aria-hidden="true"></span> LLM Benchmarking</p>
   </div>
 </footer>
 

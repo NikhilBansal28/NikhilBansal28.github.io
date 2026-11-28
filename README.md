@@ -122,22 +122,10 @@ toggle automatically. To tune it, change `LINK_DIST`, the node divisor in `seed(
    public Ethara.AI site, so the names are public. Claiming personal contribution is a different statement.
    Confirm with your employer that naming them on a personal portfolio is acceptable, especially alongside
    the words "under NDA".
-5. **Employer name.** The page and the resume both say Scale AI. See the note below.
+5. **Employer name.** The page and the resume both say Ethara AI (Gurugram, Haryana).
 6. **Confirm the project tech stacks** on the three software projects, and the certification names.
 7. **Keep the resume PDF in sync.** `Nikhil_Bansal_Resume.pdf` here is a copy. Re-copy it after any resume
    change or the download button serves a stale file.
-
-## Employer naming, worth resolving
-
-The resume and this site name **Scale AI** as the current employer, because that is what you asked for. The
-work described throughout, and the MILO-Bench and SWE Gym material, comes from **Ethara.AI**, which you
-described as the company you work at.
-
-If Ethara.AI is your employer and Scale AI is a client or partner, the accurate and still impressive framing
-is `Software Engineer, Ethara.AI` with client work described in the bullets, or
-`Software Engineer, Scale AI (contract via Ethara.AI)`. A prospective client who checks LinkedIn or asks one
-question in a call will find the discrepancy, and it costs more credibility than the Scale AI name gains.
-Tell me which framing is correct and I will apply it to both files.
 
 ## Confidentiality
 

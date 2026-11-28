@@ -30,7 +30,7 @@ window.PORTFOLIO_DATA = {
         Change only if your process changes.
      ---------------------------------------------------------------------- */
   structural: {
-    programs:          9,   // 5 SWE Gym environments + 4 evaluation programs. Lower this if you
+    programs:         10,   // 5 SWE Gym environments + 4 evaluation programs. Lower this if you
                             // did not work on all five gyms (MILO-Bench, Kaiju, Kraken, Tesseract, Valkyrie).
     checkpoints:       8,   // step level checks per agent trajectory
     failureClasses:    8,   // named classes in the taxonomy
@@ -77,7 +77,8 @@ window.PORTFOLIO_DATA = {
     { label: 'OpenClaw',        value: 380, unit: 'trajectories'  },  // DEMO
     { label: 'Multi-SWE-Bench', value: 620, unit: 'patches'       },  // DEMO
     { label: 'Andromeda UI',    value: 310, unit: 'builds'        },  // DEMO
-    { label: 'Mandolin',        value: 880, unit: 'pairs ranked'  }   // DEMO
+    { label: 'Mandolin',        value: 880, unit: 'pairs ranked'  },  // DEMO
+    { label: 'Terminal-Bench 3.0', value: 400, unit: 'tasks authored' }  // REAL figure (400+)
   ],
 
   /* ----------------------------------------------------------------------
