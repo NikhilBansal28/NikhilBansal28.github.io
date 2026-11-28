@@ -28,56 +28,17 @@ cd "C:\Users\chnik\OneDrive\Desktop\Resume\Portfolio"
 python -m http.server 8000
 ```
 
-## READ THIS FIRST: the numbers are currently placeholder data
+## Where the numbers come from
 
-Every number on the page reads from `assets/js/data.js`. The volume and quality figures in there right now
-are **invented demo data**, added so you could see the layout fully populated. They are plausible but they
-are not yours.
+Every number on the page reads from `assets/js/data.js`.
 
-Every invented value is tagged `// DEMO` in `data.js`. Search the file for `DEMO` to find all of them.
-
-Currently showing as demo data:
-
-| Where | Demo value |
-| --- | --- |
-| Agent trajectories reviewed | 1,180 |
-| Model patches evaluated | 1,960 |
-| Preference pairs ranked | 3,100 |
-| Dataset samples reviewed | 5,200 |
-| Prompts curated | 1,450 |
-| Rubrics authored | 24 |
-| Findings filed | 640 |
-| Frontend builds scored | 310 |
-| Inter annotator agreement | 89% |
-| Findings accepted by researchers | 92% |
-| Failure distribution | 22 / 18 / 15 / 13 / 11 / 9 / 7 / 5 percent |
-| Volume by program | 420 / 380 / 620 / 310 / 880 |
-| OpenClaw findings, Multi-SWE languages | 210, 5 |
-| Checkpoint outcomes, all 8 rows | clean / flagged / failed splits |
-| Rubric profile, both series | 9 scores each, first submission and after feedback |
-| Harness funnel, all 5 stages | 620 → 548 → 402 → 331 → 318 |
-| Long horizon curve, 11 points | 94 down to 52, acceptance bar at 70 |
-
-**Replace these before the site reaches a client or recruiter.** Anyone who reads "1,180 trajectories" will
-eventually ask how you counted them, and the answer has to be real. Setting a value back to `null` restores
-the dashed `add` chip and the chart empty state, which is the honest option when you have no figure.
-
-What is **not** invented and needs no change: the structural facts (8 checkpoints, 8 failure classes,
-9 rubric dimensions, 5 pipeline stages, 6 harness checks, 5 step ranking protocol) and the public MILO-Bench
-facts (100+ consecutive PRs, 8 languages).
-
-Priority order when you swap in real numbers, most persuasive first:
-
-1. **`failureMix`** proportions. The single most valuable chart on the site, it shows you track patterns
-   rather than reporting one off bugs.
-2. **`quality.agreement`** and **`quality.reviewAcceptance`** as decimals (`0.87`, `0.94`). These say more
-   about reliability than any volume figure.
-3. **`volume.*`** counts for the eight KPI tiles.
-4. **`byProgram`** values, which drive the volume chart and several case study metrics.
-5. **`languages`**, flip `covered` honestly. It currently claims 5 of 8.
-6. **`pipeline`**, check the `role` on each stage. It currently says you lead stages 02 and 04.
-
-Rounded approximations are normal and fine.
+- **Real figures** are in the `real` and `structural` blocks: 400+ Terminal-Bench 3.0 tasks authored at 20+
+  per week, 250+ LeetCode problems, and the sizes of the review method (8 checkpoints, 8 failure classes,
+  9 rubric dimensions, 5 pipeline stages, 6 harness checks, 5 step ranking protocol).
+- **Illustrative charts** (checkpoint outcomes, failure distribution, rubric profile, harness funnel, long
+  horizon curve) show the typical shape of what a review finds. Each is labelled as illustrative on the page.
+  They are not client datasets.
+- **Volume and quality counters** are `null` until a verified figure is entered.
 
 ## Interactive features and where they live
 

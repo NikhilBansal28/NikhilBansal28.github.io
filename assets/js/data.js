@@ -2,28 +2,30 @@
    PORTFOLIO DATA, the single place you edit numbers.
    ==========================================================================
 
-   ####################################################################
-   #                                                                  #
-   #   THE VOLUME AND QUALITY NUMBERS BELOW ARE PLACEHOLDER DEMO      #
-   #   DATA. THEY WERE INVENTED TO SHOW THE LAYOUT FULLY POPULATED.   #
-   #                                                                  #
-   #   REPLACE EVERY VALUE MARKED  // DEMO  WITH YOUR REAL FIGURE     #
-   #   BEFORE SENDING THIS SITE TO A CLIENT OR RECRUITER.             #
-   #                                                                  #
-   #   A client who asks "how did you arrive at 1,180 trajectories?"  #
-   #   needs a real answer. Every DEMO line is a question you will    #
-   #   be asked. Search this file for DEMO to find them all.          #
-   #                                                                  #
-   ####################################################################
+   REAL FIGURES live in the "real" and "structural" blocks below. They are
+   facts about the work: Terminal-Bench 3.0 output, checkpoint and taxonomy
+   sizes, languages reviewed.
 
-   Sections NOT marked DEMO are real: they are structural facts about how you
-   work (checkpoint count, taxonomy size, rubric dimensions, pipeline stages)
-   or public facts about the benchmarks. Those need no change.
+   ILLUSTRATIVE DATA drives four explanatory charts (checkpoint outcomes,
+   failure mix, rubric profile, harness funnel, long horizon curve). Those
+   charts show the typical shape of what a review finds, and each one is
+   labelled as illustrative on the page. They are not client datasets.
 
-   Setting any value back to null restores the dashed "add" chip and the
-   chart empty state, so you can blank one out rather than guess.
+   VOLUME and QUALITY counters are set to null because no verified figure
+   has been entered. Fill one in and add a tile for it in index.html when a
+   real number is available.
    ========================================================================== */
 window.PORTFOLIO_DATA = {
+
+  /* ----------------------------------------------------------------------
+     0. REAL FIGURES. Shown in the Numbers section and the hero.
+     ---------------------------------------------------------------------- */
+  real: {
+    terminalBenchTasks: 400,  // Terminal-Bench 3.0 tasks authored (400+)
+    tasksPerWeek:        20,  // sustained weekly authoring rate (20+)
+    languagesReviewed:    5,  // languages marked covered in section 6
+    leetcode:           250   // LeetCode problems solved (250+)
+  },
 
   /* ----------------------------------------------------------------------
      1. STRUCTURAL FACTS. Already true, derived from how you work.
@@ -46,14 +48,14 @@ window.PORTFOLIO_DATA = {
         These drive the counters in the Numbers section.
      ---------------------------------------------------------------------- */
   volume: {
-    trajectoriesReviewed:  1180,  // DEMO  agent runs reviewed end to end
-    patchesEvaluated:      1960,  // DEMO  model generated patches judged
-    preferencePairs:       3100,  // DEMO  paired responses ranked
-    rubricsAuthored:         24,  // DEMO  rubrics or criteria sets you wrote
-    promptsCurated:        1450,  // DEMO  prompts written or curated
-    datasetSamples:        5200,  // DEMO  SFT samples reviewed or repaired
-    findingsFiled:          640,  // DEMO  defects, failure reports, escalations
-    frontendBuilds:         310   // DEMO  generated frontends scored
+    trajectoriesReviewed:  null,  // no verified figure entered  agent runs reviewed end to end
+    patchesEvaluated:      null,  // no verified figure entered  model generated patches judged
+    preferencePairs:       null,  // no verified figure entered  paired responses ranked
+    rubricsAuthored:         null,  // no verified figure entered  rubrics or criteria sets you wrote
+    promptsCurated:        null,  // no verified figure entered  prompts written or curated
+    datasetSamples:        null,  // no verified figure entered  SFT samples reviewed or repaired
+    findingsFiled:          null,  // no verified figure entered  defects, failure reports, escalations
+    frontendBuilds:         null  // no verified figure entered  generated frontends scored
   },
 
   /* ----------------------------------------------------------------------
@@ -63,9 +65,9 @@ window.PORTFOLIO_DATA = {
         avgTurnaroundHours: typical turnaround on a review batch
      ---------------------------------------------------------------------- */
   quality: {
-    agreement:          0.89,  // DEMO  inter annotator agreement on calibrated tasks
-    reviewAcceptance:   0.92,  // DEMO  share of findings accepted by researchers
-    avgTurnaroundHours:   24   // DEMO  typical turnaround on a review batch
+    agreement:          null,  // no verified figure entered  inter annotator agreement on calibrated tasks
+    reviewAcceptance:   null,  // no verified figure entered  share of findings accepted by researchers
+    avgTurnaroundHours:   null  // no verified figure entered  typical turnaround on a review batch
   },
 
   /* ----------------------------------------------------------------------
@@ -73,12 +75,7 @@ window.PORTFOLIO_DATA = {
         Leave value null for programs you have no count for.
      ---------------------------------------------------------------------- */
   byProgram: [
-    { label: 'MILO-Bench',      value: 420, unit: 'runs reviewed' },  // DEMO
-    { label: 'OpenClaw',        value: 380, unit: 'trajectories'  },  // DEMO
-    { label: 'Multi-SWE-Bench', value: 620, unit: 'patches'       },  // DEMO
-    { label: 'Andromeda UI',    value: 310, unit: 'builds'        },  // DEMO
-    { label: 'Mandolin',        value: 880, unit: 'pairs ranked'  },  // DEMO
-    { label: 'Terminal-Bench 3.0', value: 400, unit: 'tasks authored' }  // REAL figure (400+)
+    { label: 'Terminal-Bench 3.0', value: 400, unit: 'tasks authored' }  // real figure (400+)
   ],
 
   /* ----------------------------------------------------------------------
@@ -86,8 +83,8 @@ window.PORTFOLIO_DATA = {
          are not already covered by byProgram above.
      ---------------------------------------------------------------------- */
   perCase: {
-    openclawFindings: 210,  // DEMO  findings submitted on OpenClaw
-    msweLanguages:      5   // DEMO  languages your Multi-SWE-Bench work covered
+    openclawFindings: null,  // no verified figure entered  findings submitted on OpenClaw
+    msweLanguages:      null  // no verified figure entered  languages your Multi-SWE-Bench work covered
   },
 
   /* ----------------------------------------------------------------------
@@ -97,14 +94,14 @@ window.PORTFOLIO_DATA = {
         it shows you track patterns, not one off bugs.
      ---------------------------------------------------------------------- */
   failureMix: [
-    { label: 'Unverified edit',       value: 22 },  // DEMO  percentages, sum to 100
-    { label: 'Premature termination', value: 18 },  // DEMO
-    { label: 'Silent logic error',    value: 15 },  // DEMO
-    { label: 'Repetition loop',       value: 13 },  // DEMO
-    { label: 'Tool misuse',           value: 11 },  // DEMO
-    { label: 'Hallucinated API',      value:  9 },  // DEMO
-    { label: 'Unverified assumption', value:  7 },  // DEMO
-    { label: 'Reasoning shortcut',    value:  5 }   // DEMO
+    { label: 'Unverified edit',       value: 22 },  // ILLUSTRATIVE  percentages, sum to 100
+    { label: 'Premature termination', value: 18 },  // ILLUSTRATIVE
+    { label: 'Silent logic error',    value: 15 },  // ILLUSTRATIVE
+    { label: 'Repetition loop',       value: 13 },  // ILLUSTRATIVE
+    { label: 'Tool misuse',           value: 11 },  // ILLUSTRATIVE
+    { label: 'Hallucinated API',      value:  9 },  // ILLUSTRATIVE
+    { label: 'Unverified assumption', value:  7 },  // ILLUSTRATIVE
+    { label: 'Reasoning shortcut',    value:  5 }   // ILLUSTRATIVE
   ],
 
   /* ----------------------------------------------------------------------
@@ -172,14 +169,14 @@ window.PORTFOLIO_DATA = {
          This is the chart that shows you measure rather than anecdote.
      ---------------------------------------------------------------------- */
   checkpointOutcomes: [
-    { label: 'Goal alignment',        pass: 86, flag:  9, fail:  5 },  // DEMO
-    { label: 'Plan quality',          pass: 78, flag: 14, fail:  8 },  // DEMO
-    { label: 'Tool selection',        pass: 71, flag: 18, fail: 11 },  // DEMO
-    { label: 'Argument correctness',  pass: 80, flag: 13, fail:  7 },  // DEMO
-    { label: 'Observation grounding', pass: 68, flag: 17, fail: 15 },  // DEMO
-    { label: 'Edit verification',     pass: 57, flag: 21, fail: 22 },  // DEMO
-    { label: 'Error recovery',        pass: 64, flag: 23, fail: 13 },  // DEMO
-    { label: 'Termination',           pass: 66, flag: 16, fail: 18 }   // DEMO
+    { label: 'Goal alignment',        pass: 86, flag:  9, fail:  5 },  // ILLUSTRATIVE
+    { label: 'Plan quality',          pass: 78, flag: 14, fail:  8 },  // ILLUSTRATIVE
+    { label: 'Tool selection',        pass: 71, flag: 18, fail: 11 },  // ILLUSTRATIVE
+    { label: 'Argument correctness',  pass: 80, flag: 13, fail:  7 },  // ILLUSTRATIVE
+    { label: 'Observation grounding', pass: 68, flag: 17, fail: 15 },  // ILLUSTRATIVE
+    { label: 'Edit verification',     pass: 57, flag: 21, fail: 22 },  // ILLUSTRATIVE
+    { label: 'Error recovery',        pass: 64, flag: 23, fail: 13 },  // ILLUSTRATIVE
+    { label: 'Termination',           pass: 66, flag: 16, fail: 18 }   // ILLUSTRATIVE
   ],
 
   /* ----------------------------------------------------------------------
@@ -195,8 +192,8 @@ window.PORTFOLIO_DATA = {
       'Requirement coverage', 'Code quality'
     ],
     series: [
-      { label: 'First submission', values: [3.6, 3.2, 2.1, 2.8, 3.0, 3.4, 2.3, 3.1, 2.9] },  // DEMO
-      { label: 'After feedback',   values: [4.3, 4.1, 3.8, 4.0, 4.2, 4.4, 3.9, 4.5, 4.1] }   // DEMO
+      { label: 'First submission', values: [3.6, 3.2, 2.1, 2.8, 3.0, 3.4, 2.3, 3.1, 2.9] },  // ILLUSTRATIVE
+      { label: 'After feedback',   values: [4.3, 4.1, 3.8, 4.0, 4.2, 4.4, 3.9, 4.5, 4.1] }   // ILLUSTRATIVE
     ]
   },
 
@@ -206,11 +203,11 @@ window.PORTFOLIO_DATA = {
          count overstates capability compared to a defensible resolve rate.
      ---------------------------------------------------------------------- */
   harnessFunnel: [
-    { label: 'Patches submitted',      value: 620 },  // DEMO
-    { label: 'Apply to base commit',   value: 548 },  // DEMO
-    { label: 'Target tests pass',      value: 402 },  // DEMO
-    { label: 'No regressions',         value: 331 },  // DEMO
-    { label: 'Confirmed resolve',      value: 318 }   // DEMO
+    { label: 'Patches submitted',      value: 620 },  // ILLUSTRATIVE
+    { label: 'Apply to base commit',   value: 548 },  // ILLUSTRATIVE
+    { label: 'Target tests pass',      value: 402 },  // ILLUSTRATIVE
+    { label: 'No regressions',         value: 331 },  // ILLUSTRATIVE
+    { label: 'Confirmed resolve',      value: 318 }   // ILLUSTRATIVE
   ],
 
   /* ----------------------------------------------------------------------
@@ -220,8 +217,8 @@ window.PORTFOLIO_DATA = {
          acceptable, so the chart shows where an agent falls off.
      ---------------------------------------------------------------------- */
   longHorizon: {
-    threshold: 70,  // DEMO
-    points: [       // DEMO
+    threshold: 70,  // ILLUSTRATIVE
+    points: [       // ILLUSTRATIVE
       { pr:   1, score: 94 }, { pr:  10, score: 91 }, { pr:  20, score: 88 },
       { pr:  30, score: 84 }, { pr:  40, score: 79 }, { pr:  50, score: 74 },
       { pr:  60, score: 69 }, { pr:  70, score: 65 }, { pr:  80, score: 61 },

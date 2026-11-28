@@ -275,6 +275,7 @@
   var rotator = document.getElementById('rotator');
   if (rotator) {
     var phrases = [
+      'Terminal-Bench 3.0 task authoring',
       'long horizon agent evaluation',
       'benchmark harness validation',
       'rubric design and calibration',

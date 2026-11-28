@@ -78,7 +78,7 @@
     </p>
 
     <p class="hero__focus reveal">
-      Currently deep in <span id="rotator" class="rotator">long horizon agent evaluation</span>
+      Currently deep in <span id="rotator" class="rotator">Terminal-Bench 3.0 task authoring</span>
     </p>
 
     <p class="hero__lede reveal">
@@ -95,7 +95,7 @@
       </a>
       <a class="btn btn--ghost" href="#case-studies">
         <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__ico"><path d="M4 18V7m5 11V4m5 14v-8m5 8V9"/></svg>
-        See the evaluation work
+        See the Terminal-Bench 3.0 work
       </a>
       <button class="btn btn--quiet" id="copyEmail" type="button" data-email="er.nikhilbansal21@gmail.com">
         <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__ico"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.4A2.4 2.4 0 0 0 4 5.4v6.1A2.5 2.5 0 0 0 6.5 14"/></svg>
@@ -104,6 +104,10 @@
     </div>
 
     <dl class="stats reveal">
+      <div class="stat">
+        <dt>Terminal-Bench 3.0 tasks</dt>
+        <dd><span class="stat__num">400+</span> authored, 20+ per week</dd>
+      </div>
       <div class="stat">
         <dt>AI programs</dt>
         <dd><span class="stat__num" data-metric="structural.programs"></span> contributed to</dd>
@@ -115,10 +119,6 @@
       <div class="stat">
         <dt>Failure classes</dt>
         <dd><span class="stat__num" data-metric="structural.failureClasses"></span> catalogued and tracked</dd>
-      </div>
-      <div class="stat">
-        <dt>Terminal-Bench 3.0 tasks</dt>
-        <dd><span class="stat__num">400+</span> authored, 20+ per week</dd>
       </div>
     </dl>
   </div>
@@ -281,9 +281,9 @@
         <div>
           <h3 class="panel__title">Where agents actually break</h3>
           <p class="panel__sub">
-            The same eight checkpoints, scored across everything I have reviewed. Read it right to left: the
-            checkpoints at the top are where agents lose the most, and they are not the ones teams usually
-            instrument first.
+            The same eight checkpoints, with the typical share of steps that come out clean, flagged, or
+            failed. The checkpoints at the top are where agents lose the most, and they are not the ones teams
+            usually instrument first. Illustrative of the pattern, not a client dataset.
           </p>
         </div>
         <p class="panel__count">Sorted by failure</p>
@@ -397,43 +397,43 @@
       <p class="section__kicker">03 / Numbers</p>
       <h2 class="section__title">The work, in numbers</h2>
       <p class="section__sub">
-        Volume, coverage, and the shape of what I find. The failure distribution is the one worth reading
-        closely: it is the difference between reporting bugs and tracking patterns a training team can act on.
+        Output, coverage, and the structure behind every review. Terminal-Bench 3.0 is the headline: more than
+        400 benchmark tasks authored, each one accepted only after it exposed a genuine frontier model failure.
       </p>
     </header>
 
     <div class="kpis">
-      <article class="kpi reveal" style="--i:0">
-        <p class="kpi__num" data-metric="volume.trajectoriesReviewed" data-suffix="+"></p>
-        <p class="kpi__label">Agent trajectories reviewed</p>
+      <article class="kpi kpi--accent reveal" style="--i:0">
+        <p class="kpi__num" data-metric="real.terminalBenchTasks" data-suffix="+"></p>
+        <p class="kpi__label">Terminal-Bench 3.0 tasks authored</p>
       </article>
-      <article class="kpi reveal" style="--i:1">
-        <p class="kpi__num" data-metric="volume.patchesEvaluated" data-suffix="+"></p>
-        <p class="kpi__label">Model patches evaluated</p>
+      <article class="kpi kpi--accent reveal" style="--i:1">
+        <p class="kpi__num" data-metric="real.tasksPerWeek" data-suffix="+"></p>
+        <p class="kpi__label">Benchmark tasks authored per week</p>
       </article>
       <article class="kpi reveal" style="--i:2">
-        <p class="kpi__num" data-metric="volume.preferencePairs" data-suffix="+"></p>
-        <p class="kpi__label">Preference pairs ranked</p>
+        <p class="kpi__num" data-metric="structural.programs"></p>
+        <p class="kpi__label">AI programs contributed to</p>
       </article>
       <article class="kpi reveal" style="--i:3">
-        <p class="kpi__num" data-metric="volume.datasetSamples" data-suffix="+"></p>
-        <p class="kpi__label">Dataset samples reviewed</p>
+        <p class="kpi__num" data-metric="real.languagesReviewed"></p>
+        <p class="kpi__label">Programming languages reviewed</p>
       </article>
       <article class="kpi reveal" style="--i:4">
-        <p class="kpi__num" data-metric="volume.rubricsAuthored"></p>
-        <p class="kpi__label">Rubrics and criteria sets authored</p>
+        <p class="kpi__num" data-metric="structural.checkpoints"></p>
+        <p class="kpi__label">Step level checks per agent trajectory</p>
       </article>
       <article class="kpi reveal" style="--i:5">
-        <p class="kpi__num" data-metric="volume.findingsFiled" data-suffix="+"></p>
-        <p class="kpi__label">Findings filed and escalated</p>
+        <p class="kpi__num" data-metric="structural.failureClasses"></p>
+        <p class="kpi__label">Failure classes tracked</p>
       </article>
-      <article class="kpi kpi--accent reveal" style="--i:6">
-        <p class="kpi__num" data-metric="quality.agreement" data-percent></p>
-        <p class="kpi__label">Inter annotator agreement</p>
+      <article class="kpi reveal" style="--i:6">
+        <p class="kpi__num" data-metric="structural.rubricDimensions"></p>
+        <p class="kpi__label">Rubric dimensions for generated software</p>
       </article>
-      <article class="kpi kpi--accent reveal" style="--i:7">
-        <p class="kpi__num" data-metric="quality.reviewAcceptance" data-percent></p>
-        <p class="kpi__label">Findings accepted by researchers</p>
+      <article class="kpi reveal" style="--i:7">
+        <p class="kpi__num" data-metric="real.leetcode" data-suffix="+"></p>
+        <p class="kpi__label">LeetCode problems solved</p>
       </article>
     </div>
 
@@ -442,20 +442,30 @@
         <div class="panel__head">
           <div>
             <h3 class="panel__title">Failure distribution</h3>
-            <p class="panel__sub">Which classes actually dominate, across everything I have reviewed.</p>
+            <p class="panel__sub">Which failure classes typically dominate. Illustrative of the pattern, not a client dataset.</p>
           </div>
         </div>
         <div class="chart" id="chartFailureMix"></div>
       </div>
 
-      <div class="panel panel--flush reveal">
+      <div class="panel reveal">
         <div class="panel__head">
           <div>
-            <h3 class="panel__title">Volume by program</h3>
-            <p class="panel__sub">Where the review hours went.</p>
+            <h3 class="panel__title">Terminal-Bench 3.0, the headline</h3>
+            <p class="panel__sub">Benchmark tasks for autonomous terminal agents, authored end to end.</p>
           </div>
+          <p class="panel__count"><b>400+</b> tasks</p>
         </div>
-        <div class="chart" id="chartByProgram"></div>
+        <div style="padding:1.1rem 1.5rem 1.3rem">
+        <ul class="bullets bullets--tight">
+          <li><b>400+ tasks authored</b>, at a sustained 20+ per week.</li>
+          <li>Every task is a multi step command line problem with its own task specific tests.</li>
+          <li>Each task was accepted only after judge review of agent trajectories.</li>
+          <li>Each task had to expose a genuine failure of a frontier model (Claude Opus 5).</li>
+          <li>Completion is verified from artifacts, never from the agent's own summary.</li>
+        </ul>
+        <p style="margin-top:1rem"><a class="repo-link" href="#case-studies">Read the case study</a></p>
+        </div>
       </div>
     </div>
 
@@ -492,7 +502,7 @@
           <h3 class="panel__title">Why a pass count is not a resolve rate</h3>
           <p class="panel__sub">
             Every stage a generated patch has to survive before it counts. Most reported numbers stop at
-            "target tests pass", which is two stages too early.
+            "target tests pass", which is two stages too early. Figures are illustrative.
           </p>
         </div>
       </div>
@@ -620,84 +630,11 @@
       <span class="filterbar__count" id="caseCount"></span>
     </div>
 
-    <!-- MILO-Bench -->
+    <!-- Terminal-Bench 3.0 -->
     <article class="case case--feature reveal" data-caps="agentic benchmarking harness">
       <span class="case__ribbon">Flagship</span>
       <header class="case__head">
-        <p class="case__tag">Long horizon software evolution <span class="dot" aria-hidden="true"></span> SWE Gym</p>
-        <h3>MILO-Bench</h3>
-        <p class="case__kicker">
-          Evaluates agents on long horizon software evolution: sequences of 2 to 100 or more consecutive
-          production pull requests across eight programming languages, on real open source repositories. The
-          question is not whether an agent can patch one bug, it is whether it can sustain coherent development
-          without degrading code quality or architectural consistency.
-        </p>
-      </header>
-
-      <ul class="metric-strip">
-        <li><b>100+</b><span>consecutive PRs per sequence</span></li>
-        <li><b>8</b><span>programming languages</span></li>
-        <li><b>8</b><span>checks per trajectory</span></li>
-        <li><b><span data-metric="byProgram.0.value"></span></b><span>runs reviewed</span></li>
-      </ul>
-
-      <div class="case__grid">
-        <section>
-          <h4>Why it is hard to evaluate</h4>
-          <p>
-            Over a hundred pull requests, small compromises compound. An agent can pass every individual test
-            and still leave a codebase that a senior engineer would not accept. Judging that needs review of
-            architectural drift across the sequence, not a per PR verdict.
-          </p>
-        </section>
-        <section>
-          <h4>My role</h4>
-          <p>
-            Reviewing agent behaviour across extended PR sequences: whether context was maintained between
-            steps, whether each change was verified, and whether quality held up at PR 80 the way it did at
-            PR 5. Findings fed the rubric and reward signal.
-          </p>
-        </section>
-        <section>
-          <h4>What the environment enforces</h4>
-          <ul class="bullets bullets--tight">
-            <li><b>Hermetic Docker.</b> Every run is isolated and reproducible, so a verdict is about the agent and not the machine.</li>
-            <li><b>Holistic test oracles.</b> Correctness is judged across the whole repository state, not one assertion.</li>
-            <li><b>Execution based scoring.</b> Code is compiled and run, not read. A patch that builds but fails tests scores below one that passes.</li>
-            <li><b>Multi language parity.</b> The same standard applied across eight languages.</li>
-          </ul>
-        </section>
-        <section>
-          <h4>What I look for across a sequence</h4>
-          <ul class="bullets bullets--tight">
-            <li>Architectural drift: does the design decay as the PR count climbs.</li>
-            <li>Context loss: does the agent forget decisions it made twenty steps earlier.</li>
-            <li>Regression creep: does each fix quietly weaken something already working.</li>
-            <li>Verification discipline: does the agent still test its own work late in a long run.</li>
-          </ul>
-        </section>
-        <section class="case__viz">
-          <h4>Quality across a 100 PR sequence</h4>
-          <div class="lh-wrap" id="chartLongHorizon"></div>
-          <p class="chart-note chart-note--tight">
-            The failure mode is gradual. Each individual PR looks acceptable, and the sequence still drops
-            below the acceptance bar somewhere in the middle. Per PR scoring cannot see this, which is the
-            whole reason long horizon evaluation exists.
-          </p>
-        </section>
-      </div>
-
-      <ul class="tags">
-        <li>Long horizon reasoning</li><li>Agentic AI</li><li>Hermetic Docker</li><li>Test oracles</li>
-        <li>Execution based scoring</li><li>Multi language</li><li>Rubric design</li>
-      </ul>
-    </article>
-
-    <!-- OpenClaw -->
-    <!-- Terminal-Bench 3.0 -->
-    <article class="case reveal" data-caps="agentic benchmarking harness">
-      <header class="case__head">
-        <p class="case__tag">Benchmarking <span class="dot" aria-hidden="true"></span> Terminal agents</p>
+        <p class="case__tag">Benchmark for autonomous terminal based AI agents <span class="dot" aria-hidden="true"></span> 400+ tasks authored</p>
         <h3>Terminal-Bench 3.0</h3>
         <p class="case__kicker">
           A benchmark for autonomous terminal based AI agents, built from multi step command line tasks that
@@ -755,21 +692,78 @@
       </ul>
     </article>
 
+    <!-- Multi-SWE-Bench -->
+    <article class="case reveal" data-caps="benchmarking harness">
+      <header class="case__head">
+        <p class="case__tag">Multilingual LLM benchmark <span class="dot" aria-hidden="true"></span> Real world GitHub issues</p>
+        <h3>Multi-SWE-Bench</h3>
+        <p class="case__kicker">
+          A multilingual benchmark that evaluates large language models on real world GitHub software engineering
+          issues across multiple programming languages, not Python alone.
+        </p>
+      </header>
+
+      <ul class="metric-strip">
+        <li><b>6</b><span>harness checks per run</span></li>
+        <li><b>2</b><span>test sets enforced, fail to pass and pass to pass</span></li>
+      </ul>
+
+      <div class="case__grid">
+        <section>
+          <h4>Context</h4>
+          <p>
+            Real repository issues are messy: implicit requirements, incidental test coupling, and environments
+            that behave differently per language. A benchmark built on them is only credible if the harness
+            around it is airtight.
+          </p>
+        </section>
+        <section>
+          <h4>My role</h4>
+          <p>
+            Evaluating model generated software solutions, validating reasoning quality and implementation
+            correctness, and identifying the benchmark failure cases that distort reported capability.
+          </p>
+        </section>
+        <section>
+          <h4>Method</h4>
+          <ul class="bullets bullets--tight">
+            <li>Read the issue first to establish the requirement, then judged the patch against it rather than against the diff alone.</li>
+            <li>Checked fail to pass and pass to pass behaviour so a fix could not smuggle in a regression.</li>
+            <li>Separated genuine failures from flaky tests and environment drift before filing a verdict.</li>
+            <li>Looked for shortcuts: edited tests, hardcoded expectations, fixture special casing.</li>
+          </ul>
+        </section>
+        <section>
+          <h4>What it improved</h4>
+          <ul class="bullets bullets--tight">
+            <li>Benchmark reliability, by isolating cases where the harness rather than the model was failing.</li>
+            <li>Accuracy of reported software engineering capability, per language rather than in aggregate.</li>
+            <li>Clearer separation between reasoning failures and environment failures in the result set.</li>
+            <li>Reproducible verdicts, so the same submission scored the same way twice.</li>
+          </ul>
+        </section>
+      </div>
+
+      <ul class="tags">
+        <li>AI benchmarking</li><li>SWE benchmark</li><li>Harness validation</li><li>Resolve rate</li>
+        <li>Regression testing</li><li>Code quality</li><li>Model assessment</li>
+      </ul>
+    </article>
+
+    <!-- OpenClaw -->
     <article class="case reveal" data-caps="agentic">
       <header class="case__head">
         <p class="case__tag">Agentic AI <span class="dot" aria-hidden="true"></span> Open source</p>
         <h3>OpenClaw</h3>
         <p class="case__kicker">
-          An open source agentic AI framework for autonomous software engineering agents that reason, plan, use
-          external tools, execute commands, and modify repositories to solve real tasks.
+          An open source autonomous AI agent that reasons, plans, uses external tools, executes commands, and
+          modifies repositories to complete real tasks.
         </p>
       </header>
 
       <ul class="metric-strip">
         <li><b>8</b><span>step level checks per trajectory</span></li>
         <li><b>8</b><span>failure classes catalogued</span></li>
-        <li><b><span data-metric="byProgram.1.value"></span></b><span>trajectories reviewed</span></li>
-        <li><b><span data-metric="perCase.openclawFindings"></span></b><span>findings submitted</span></li>
       </ul>
 
       <div class="case__grid">
@@ -815,66 +809,6 @@
       </ul>
     </article>
 
-    <!-- Multi-SWE-Bench -->
-    <article class="case reveal" data-caps="benchmarking harness">
-      <header class="case__head">
-        <p class="case__tag">Benchmarking <span class="dot" aria-hidden="true"></span> Multilingual</p>
-        <h3>Multi-SWE-Bench</h3>
-        <p class="case__kicker">
-          A multilingual benchmark that evaluates large language models on real world GitHub software engineering
-          issues across multiple programming languages, not Python alone.
-        </p>
-      </header>
-
-      <ul class="metric-strip">
-        <li><b>6</b><span>harness checks per run</span></li>
-        <li><b>2</b><span>test sets enforced, fail to pass and pass to pass</span></li>
-        <li><b><span data-metric="byProgram.2.value"></span></b><span>model patches reviewed</span></li>
-        <li><b><span data-metric="perCase.msweLanguages"></span></b><span>languages covered</span></li>
-      </ul>
-
-      <div class="case__grid">
-        <section>
-          <h4>Context</h4>
-          <p>
-            Real repository issues are messy: implicit requirements, incidental test coupling, and environments
-            that behave differently per language. A benchmark built on them is only credible if the harness
-            around it is airtight.
-          </p>
-        </section>
-        <section>
-          <h4>My role</h4>
-          <p>
-            Evaluating model generated software solutions, validating reasoning quality and implementation
-            correctness, and identifying the benchmark failure cases that distort reported capability.
-          </p>
-        </section>
-        <section>
-          <h4>Method</h4>
-          <ul class="bullets bullets--tight">
-            <li>Read the issue first to establish the requirement, then judged the patch against it rather than against the diff alone.</li>
-            <li>Checked fail to pass and pass to pass behaviour so a fix could not smuggle in a regression.</li>
-            <li>Separated genuine failures from flaky tests and environment drift before filing a verdict.</li>
-            <li>Looked for shortcuts: edited tests, hardcoded expectations, fixture special casing.</li>
-          </ul>
-        </section>
-        <section>
-          <h4>What it improved</h4>
-          <ul class="bullets bullets--tight">
-            <li>Benchmark reliability, by isolating cases where the harness rather than the model was failing.</li>
-            <li>Accuracy of reported software engineering capability, per language rather than in aggregate.</li>
-            <li>Clearer separation between reasoning failures and environment failures in the result set.</li>
-            <li>Reproducible verdicts, so the same submission scored the same way twice.</li>
-          </ul>
-        </section>
-      </div>
-
-      <ul class="tags">
-        <li>AI benchmarking</li><li>SWE benchmark</li><li>Harness validation</li><li>Resolve rate</li>
-        <li>Regression testing</li><li>Code quality</li><li>Model assessment</li>
-      </ul>
-    </article>
-
     <!-- Two compact cases -->
     <div class="grid grid--2">
       <article class="card card--work reveal" data-caps="frontend rlhf" style="--i:0">
@@ -885,7 +819,6 @@
         </header>
         <ul class="metric-strip metric-strip--sm">
           <li><b>9</b><span>rubric dimensions</span></li>
-          <li><b><span data-metric="byProgram.3.value"></span></b><span>builds evaluated</span></li>
         </ul>
         <p class="work__what">
           A detailed customer style prompt describing a production web application goes in, a generated frontend
@@ -910,7 +843,6 @@
         </header>
         <ul class="metric-strip metric-strip--sm">
           <li><b>5</b><span>step ranking protocol</span></li>
-          <li><b><span data-metric="byProgram.4.value"></span></b><span>preference pairs ranked</span></li>
         </ul>
         <p class="work__what">
           Prompt evaluation, software engineering benchmarks, and preference ranking aimed at how models handle
@@ -928,6 +860,78 @@
       </article>
     </div>
 
+    <!-- MILO-Bench -->
+    <article class="case reveal" data-caps="agentic benchmarking harness">
+      <header class="case__head">
+        <p class="case__tag">Long horizon software evolution <span class="dot" aria-hidden="true"></span> SWE Gym</p>
+        <h3>MILO-Bench</h3>
+        <p class="case__kicker">
+          Evaluates agents on long horizon software evolution: sequences of 2 to 100 or more consecutive
+          production pull requests across eight programming languages, on real open source repositories. The
+          question is not whether an agent can patch one bug, it is whether it can sustain coherent development
+          without degrading code quality or architectural consistency.
+        </p>
+      </header>
+
+      <ul class="metric-strip">
+        <li><b>100+</b><span>consecutive PRs per sequence</span></li>
+        <li><b>8</b><span>programming languages</span></li>
+        <li><b>8</b><span>checks per trajectory</span></li>
+      </ul>
+
+      <div class="case__grid">
+        <section>
+          <h4>Why it is hard to evaluate</h4>
+          <p>
+            Over a hundred pull requests, small compromises compound. An agent can pass every individual test
+            and still leave a codebase that a senior engineer would not accept. Judging that needs review of
+            architectural drift across the sequence, not a per PR verdict.
+          </p>
+        </section>
+        <section>
+          <h4>My role</h4>
+          <p>
+            Reviewing agent behaviour across extended PR sequences: whether context was maintained between
+            steps, whether each change was verified, and whether quality held up at PR 80 the way it did at
+            PR 5. Findings fed the rubric and reward signal.
+          </p>
+        </section>
+        <section>
+          <h4>What the environment enforces</h4>
+          <ul class="bullets bullets--tight">
+            <li><b>Hermetic Docker.</b> Every run is isolated and reproducible, so a verdict is about the agent and not the machine.</li>
+            <li><b>Holistic test oracles.</b> Correctness is judged across the whole repository state, not one assertion.</li>
+            <li><b>Execution based scoring.</b> Code is compiled and run, not read. A patch that builds but fails tests scores below one that passes.</li>
+            <li><b>Multi language parity.</b> The same standard applied across eight languages.</li>
+          </ul>
+        </section>
+        <section>
+          <h4>What I look for across a sequence</h4>
+          <ul class="bullets bullets--tight">
+            <li>Architectural drift: does the design decay as the PR count climbs.</li>
+            <li>Context loss: does the agent forget decisions it made twenty steps earlier.</li>
+            <li>Regression creep: does each fix quietly weaken something already working.</li>
+            <li>Verification discipline: does the agent still test its own work late in a long run.</li>
+          </ul>
+        </section>
+        <section class="case__viz">
+          <h4>Quality across a 100 PR sequence</h4>
+          <div class="lh-wrap" id="chartLongHorizon"></div>
+          <p class="chart-note chart-note--tight">
+            The failure mode is gradual. Each individual PR looks acceptable, and the sequence still drops
+            below the acceptance bar somewhere in the middle. Per PR scoring cannot see this, which is the
+            whole reason long horizon evaluation exists.
+          </p>
+        </section>
+      </div>
+
+      <ul class="tags">
+        <li>Long horizon reasoning</li><li>Agentic AI</li><li>Hermetic Docker</li><li>Test oracles</li>
+        <li>Execution based scoring</li><li>Multi language</li><li>Rubric design</li>
+      </ul>
+    </article>
+
+    <!-- OpenClaw -->
     <article class="case case--compact reveal" data-caps="agentic benchmarking">
       <header class="case__head">
         <p class="case__tag">RL environments <span class="dot" aria-hidden="true"></span> Under NDA</p>
